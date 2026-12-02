@@ -266,6 +266,24 @@
     });
     section.append(title, list);return section;
   }
+  function renderReadingTogether() {
+    const reading = data.readingTogether;
+    if (!reading) return;
+    document.querySelector('#exhibit-claim').replaceChildren(el('p', reading.claim));
+    const analysis = document.querySelector('#exhibit-analysis');
+    analysis.replaceChildren();
+    reading.paragraphs.forEach(segments => {
+      const paragraph = el('p');
+      segments.forEach(segment => {
+        if (segment.href) {
+          const link = el('a', segment.text);
+          link.href = segment.href;
+          paragraph.append(link);
+        } else paragraph.append(document.createTextNode(segment.text));
+      });
+      analysis.append(paragraph);
+    });
+  }
   function renderPoems() {
     const list = document.querySelector('#poem-list');
     const poetOrder = data.poets.map(poet => poet.id);
@@ -780,6 +798,7 @@
     if (!response.ok) throw new Error('Timeline data could not be loaded.');
     data = await response.json();
     renderPoems();
+    renderReadingTogether();
     renderPhotographs();
     renderPartitionMaps();
     const poets = [...data.poets];

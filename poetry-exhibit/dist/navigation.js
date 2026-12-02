@@ -21,6 +21,13 @@
     });
     const reader = target.closest('.poem-reader');
     if (reader) reader.open = true;
+    const annotation = target.closest('.poem-annotation');
+    if (annotation) {
+      // Use the note's existing toggle so close, Escape, and focus return stay in sync.
+      const trigger = [...reader.querySelectorAll('.poem-highlight')]
+        .find(button => button.getAttribute('aria-controls') === annotation.id);
+      if (annotation.hidden) trigger?.click();
+    }
     if (small.matches) menu.open = false;
     if (focus) {
       if (!target.hasAttribute('tabindex')) target.tabIndex = -1;

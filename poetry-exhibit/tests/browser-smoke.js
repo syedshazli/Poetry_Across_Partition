@@ -305,7 +305,25 @@
     assert(document.activeElement.id === 'card-displacement', 'Jump focuses destination');
     assert(![...document.querySelectorAll('h2')].some(heading => heading.textContent === 'An exhibit in progress.'), 'Old exhibit-in-progress heading removed');
     assert(document.querySelector('#exhibit-reading-heading').textContent.includes('six poems'), 'Exhibit-wide reading section covers six poems');
-    assert(!document.querySelector('#exhibit-claim').textContent.trim() && !document.querySelector('#exhibit-analysis').textContent.trim(), 'Overarching claim and analysis remain empty');
+    assert(document.querySelector('#exhibit-claim').textContent.includes('a sense of belonging after Partition'), 'Overarching claim explains belonging');
+    const comparisons = [...document.querySelectorAll('#exhibit-analysis > p')];
+    assert(comparisons.length === 3 && comparisons.every(p => {
+      const count = p.textContent.trim().split(/\s+/).length;
+      return count >= 120 && count <= 150;
+    }), 'Three connected comparisons each contain 120–150 words');
+    for (const link of document.querySelectorAll('#exhibit-analysis a[href^="#"]')) {
+      document.querySelector('a[href="#exhibit-reading"]').click();
+      const note = document.querySelector(link.hash);
+      assert(Boolean(note?.matches('.poem-annotation')), `Comparison links to an annotation: ${link.textContent}`);
+      note.closest('.poem-reader').open = false;
+      link.click();
+      assert(!document.querySelector('#poems').hidden && note.closest('.poem-reader').open && !note.hidden && document.activeElement === note,
+        `Comparison opens and focuses its note: ${link.textContent}`);
+      note.querySelector('.close-annotation').click();
+      assert(note.hidden && document.activeElement.getAttribute('aria-controls') === note.id,
+        `Closing linked note returns focus to its highlighted text: ${link.textContent}`);
+    }
+    document.querySelector('a[href="#timeline"]').click();
     for (const id of ['plan', 'radcliffe', 'displacement']) {
       document.getElementById(`card-${id}`).click();
       const section = document.querySelector('#card-detail .timeline-map-comparison');
