@@ -3238,8 +3238,8 @@
         ],
         "sectionTitle": "Upbringing before Partition",
         "partitionContext": {
-          "label": "Before the events of 1947",
-          "text": "Iqbal died in 1938. He did not experience the 1947 Partition.",
+          "label": "Before Partition",
+          "text": "Iqbal did not move during Partition. He died in Lahore in 1938, nine years before it happened. His poems help explain earlier ideas about belonging and Muslim identity.",
           "sourceIds": [
             "I1"
           ]
@@ -3292,8 +3292,8 @@
         ],
         "sectionTitle": "Upbringing and work",
         "partitionContext": {
-          "label": "His place in 1947",
-          "text": "Faiz was working in Lahore in early 1947. His movements for education and employment are not presented here as a forced Partition crossing.",
+          "label": "Working in Lahore in 1947",
+          "text": "Faiz was already working at the Pakistan Times in Lahore in early 1947, before the August division. His earlier moves were for study and work. Lahore became part of Pakistan, where he continued his work as a poet and journalist.",
           "sourceIds": [
             "F2"
           ]
@@ -3485,8 +3485,20 @@
           {
             "title": "Amrita Pritam · Birth and death dates",
             "url": "https://www.theguardian.com/news/2005/nov/04/guardianobituaries.india"
+          },
+          {
+            "id": "AP1",
+            "title": "Nirupama Dutt · Pritam’s account of displacement, Dehradun, and Delhi",
+            "url": "https://scroll.in/article/847004/when-amrita-pritam-called-out-to-waris-shah-in-a-heartrending-ode-while-fleeing-the-partition-riots"
           }
-        ]
+        ],
+        "partitionContext": {
+          "sourceIds": [
+            "AP1"
+          ],
+          "label": "Leaving Lahore and rebuilding in Delhi",
+          "text": "Pritam left Lahore amid the violence and displacement of 1947. As a Sikh woman from Punjab, she was part of the upheaval that drove many Sikhs and Hindus toward India. After a stay in Dehradun, she went to Delhi looking for work and a place to live."
+        }
       },
       "lifeDates": {
         "born": "1919-08-31",
@@ -3666,8 +3678,8 @@
         ],
         "sectionTitle": "Childhood and family displacement",
         "partitionContext": {
-          "label": "A family divided by Partition",
-          "text": "Gulzar’s own account places the move to Delhi before Partition. His later move to Bombay followed the pressure of accommodating family and refugees in Delhi.",
+          "label": "Delhi before Partition, Bombay later",
+          "text": "Gulzar recalls moving from Dina to Delhi shortly before Partition. His account does not establish that move as a flight from the August border. During Partition, his family took in relatives and others from their village. He later moved to Bombay amid the pressures of supporting and housing the enlarged family.",
           "sourceIds": [
             "G1",
             "G2"
@@ -3856,8 +3868,8 @@
         ],
         "sectionTitle": "Upbringing and a later view of Partition",
         "partitionContext": {
-          "label": "An outside perspective",
-          "text": "Auden’s move to the United States was in 1939. The biography does not place him on a 1947 Partition migration route.",
+          "label": "Writing about Partition from outside",
+          "text": "Auden did not migrate because of Partition. He moved from Britain to the United States in 1939. His poem looks back at the making of the border from an outside perspective.",
           "sourceIds": [
             "A1"
           ]

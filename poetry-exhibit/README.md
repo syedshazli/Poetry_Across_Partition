@@ -135,3 +135,9 @@ After these changes, the Chrome smoke checks passed at 1440, 390, and 320 CSS pi
 `research/alternative-translations.json` preserves the selected and alternative translations, comparison paragraphs, and citations for later discussion. Update this research snapshot deliberately when adopting new versions.
 
 The Maps section includes “How was a map turned into a border?” after the three maps. Its data lives in `mapComparisons.partition.methodology`, with sources attached to each subsection. It distinguishes the 1941 census from the dates of maps, explains the rushed boundary-making process and divided infrastructure, and distinguishes Kashmir’s later ceasefire line and Line of Control from the Radcliffe award.
+
+## Introductory Partition context
+
+The home view now explains what Partition was, why negotiations ended in division, and why people fled their homes, with museum sources linked beside the explanation. Each poet card displays its existing `background.partitionContext` summary before the biography button. The same sourced summary opens the biography dialog, distinguishing displacement from earlier moves for work or study and poets who did not experience Partition.
+
+The homepage explanation is paired with a contemporary watercolor flag illustration at `dist/images/partition/flags-illustration.png`, generated with the built-in image generation tool. It stays to the right of the text, with a smaller illustration on narrow screens. Prompt brief: two equal-size Pakistani and Indian flags on separate wooden poles, accurate national symbols, watercolor and graphite on paper, muted green and saffron, quiet reflective mood, no maps, people, or lettering.

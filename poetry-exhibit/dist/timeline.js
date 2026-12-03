@@ -859,7 +859,14 @@
         }
       }
       if (poet.journey) { background.textContent = poet.journey.buttonLabel; background.setAttribute('aria-label', `Explore ${poet.name}’s journey and background`); }
-      card.append(heading, dates, el('p', poet.description), background, link);
+      card.append(heading, dates, el('p', poet.description));
+      if (poet.background.partitionContext) {
+        const context = poet.background.partitionContext;
+        const summary = el('div', null, 'poet-partition-summary');
+        summary.append(el('h4', context.label), el('p', context.text));
+        card.append(summary);
+      }
+      card.append(background, link);
       document.querySelector('#poet-list').append(card);
     });
     render();
