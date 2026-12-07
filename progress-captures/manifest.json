@@ -1,0 +1,94 @@
+[
+  {
+    "stage": "quarter",
+    "label": "November 12, 2026 \u00b7 Quarter draft",
+    "commit": "f3244415d546fa662a68fe03c8ee9b6ee1603c2c",
+    "commit_time": "2026-11-12T12:04:24-05:00",
+    "captures": [
+      {
+        "section": "home",
+        "file": "quarter/home.png"
+      },
+      {
+        "section": "poets",
+        "file": "quarter/poets.png"
+      },
+      {
+        "section": "timeline",
+        "file": "quarter/timeline.png"
+      },
+      {
+        "section": "poems",
+        "file": "quarter/poems.png"
+      }
+    ]
+  },
+  {
+    "stage": "half",
+    "label": "November 19, 2026 \u00b7 Half draft",
+    "commit": "b9798ce4c0bcd3c6381b39f32852683d722da7ef",
+    "commit_time": "2026-11-19T11:56:20-05:00",
+    "captures": [
+      {
+        "section": "home",
+        "file": "half/home.png"
+      },
+      {
+        "section": "poets",
+        "file": "half/poets.png"
+      },
+      {
+        "section": "timeline",
+        "file": "half/timeline.png"
+      },
+      {
+        "section": "partition-maps",
+        "file": "half/partition-maps.png"
+      },
+      {
+        "section": "poems",
+        "file": "half/poems.png"
+      },
+      {
+        "section": "exhibit-reading",
+        "file": "half/exhibit-reading.png"
+      }
+    ]
+  },
+  {
+    "stage": "three-quarter",
+    "label": "December 3, 2026 \u00b7 Three-quarter draft",
+    "commit": "891151fed16a74571bef6839d81285eb534988b5",
+    "commit_time": "2026-12-03T13:32:51-05:00",
+    "captures": [
+      {
+        "section": "home",
+        "file": "three-quarter/home.png"
+      },
+      {
+        "section": "poets",
+        "file": "three-quarter/poets.png"
+      },
+      {
+        "section": "timeline",
+        "file": "three-quarter/timeline.png"
+      },
+      {
+        "section": "partition-maps",
+        "file": "three-quarter/partition-maps.png"
+      },
+      {
+        "section": "photographs",
+        "file": "three-quarter/photographs.png"
+      },
+      {
+        "section": "poems",
+        "file": "three-quarter/poems.png"
+      },
+      {
+        "section": "exhibit-reading",
+        "file": "three-quarter/exhibit-reading.png"
+      }
+    ]
+  }
+]

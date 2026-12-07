@@ -21,11 +21,6 @@ window.createPoetJourneyMap = async function createPoetJourneyMap(journey, paren
     const mercator = latitude => Math.log(Math.tan(Math.PI / 4 + latitude * Math.PI / 360));
     const top = mercator(north), bottom = mercator(south);
     const project = ([lon, lat]) => [(lon - west) / (east - west) * 900, (top - mercator(lat)) / (top - bottom) * 650];
-    // Decode both local map images before enabling the route controls.
-    await Promise.all(['before', 'after'].map(era => new Promise((resolve, reject) => {
-      const image = new Image();image.onload = resolve;image.onerror = reject;image.src = geo[era].src;
-    })));
-    if (!host.isConnected) return;
     const imageBox = era => {
       const [w,s,e,n] = geo[era].bounds;
       const a = project([w,n]), b = project([e,s]);

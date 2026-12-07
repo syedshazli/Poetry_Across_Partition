@@ -3239,7 +3239,7 @@
         "sectionTitle": "Upbringing before Partition",
         "partitionContext": {
           "label": "Before Partition",
-          "text": "Iqbal did not move during Partition. He died in Lahore in 1938, nine years before it happened. His poems help explain earlier ideas about belonging and Muslim identity.",
+          "text": "Iqbal died in Lahore in 1938, nine years before Partition, so his place in this exhibit comes from the earlier ideas about belonging and Muslim identity that his poems help us understand rather than an experience of moving across the new border.",
           "sourceIds": [
             "I1"
           ]
@@ -3293,7 +3293,7 @@
         "sectionTitle": "Upbringing and work",
         "partitionContext": {
           "label": "Working in Lahore in 1947",
-          "text": "Faiz was already working at the Pakistan Times in Lahore in early 1947, before the August division. His earlier moves were for study and work. Lahore became part of Pakistan, where he continued his work as a poet and journalist.",
+          "text": "Faiz was already working at the Pakistan Times in Lahore in early 1947, before the August division, and his earlier moves had been for study and work. When Lahore became part of Pakistan, he continued his work there as a poet and journalist, which makes his experience different from that of writers who were forced to leave their homes.",
           "sourceIds": [
             "F2"
           ]
@@ -3497,7 +3497,7 @@
             "AP1"
           ],
           "label": "Leaving Lahore and rebuilding in Delhi",
-          "text": "Pritam left Lahore amid the violence and displacement of 1947. As a Sikh woman from Punjab, she was part of the upheaval that drove many Sikhs and Hindus toward India. After a stay in Dehradun, she went to Delhi looking for work and a place to live."
+          "text": "Pritam left Lahore amid the violence and displacement of 1947, when many Sikhs and Hindus from Punjab were seeking safety in India. After staying in Dehradun, she went to Delhi looking for work and a place to live, connecting her experience of Partition with both the loss of her home and the difficulty of rebuilding her life."
         }
       },
       "lifeDates": {
@@ -3679,7 +3679,7 @@
         "sectionTitle": "Childhood and family displacement",
         "partitionContext": {
           "label": "Delhi before Partition, Bombay later",
-          "text": "Gulzar recalls moving from Dina to Delhi shortly before Partition. His account does not establish that move as a flight from the August border. During Partition, his family took in relatives and others from their village. He later moved to Bombay amid the pressures of supporting and housing the enlarged family.",
+          "text": "Gulzar recalls moving from Dina to Delhi shortly before Partition, so his account does not establish that journey as a flight from the border announced in August. During Partition, his family took in relatives and others from their village, and he later moved to Bombay amid the pressures of supporting and housing the enlarged family.",
           "sourceIds": [
             "G1",
             "G2"
@@ -3869,7 +3869,7 @@
         "sectionTitle": "Upbringing and a later view of Partition",
         "partitionContext": {
           "label": "Writing about Partition from outside",
-          "text": "Auden did not migrate because of Partition. He moved from Britain to the United States in 1939. His poem looks back at the making of the border from an outside perspective.",
+          "text": "Auden did not migrate because of Partition, as he moved from Britain to the United States in 1939. His poem is added to look back at the making of the border from an outside perspective.",
           "sourceIds": [
             "A1"
           ]
@@ -3927,6 +3927,13 @@
         "text": "In an interview summary shared by The 1947 Partition Archive, Saleem Murtaza Qureshi remembers leaving Shimla with his family. They had hoped to reach Lahore directly. Instead, their journey took them through Kalka to Bombay over twelve days. After staying at a military camp, they boarded a ship for Karachi. He recalls three more days at sea and seasickness on the crossing.",
         "sourceTitle": "Saleem Murtaza Qureshi · interview summary, The 1947 Partition Archive, reproduced in The News (2016)",
         "url": "https://www.thenews.com.pk/amp/143438-STORIES-OF-PARTITION"
+      },
+      "video": {
+        "youtubeId": "gdhFuTJSjfE",
+        "title": "Surviving an attack on a refugee train",
+        "text": "In this interview recorded by the Partition Museum, Surinder Singh recalls travelling from Bannu in January 1948, during the aftermath of Partition, when his train was attacked and many passengers were killed. He describes losing his mother and younger brother while surviving five bullet wounds, giving a personal account of the violence that could turn a journey toward safety into another experience of loss.",
+        "credit": "Partition Museum · Surinder Singh oral history · December 27, 2017",
+        "sourceUrl": "https://artsandculture.google.com/asset/surinder-singh-recalls-received-5-bullet-injuries-in-mob-attacks-on-trains-partition-museum/YAHoJCDJ7QxeyQ?hl=en"
       }
     },
     {

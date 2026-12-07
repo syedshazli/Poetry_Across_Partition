@@ -1,0 +1,11 @@
+Poetry Across the Partition — draft progress captures
+
+These images were rendered on December 3, 2026 from saved Git versions, not captured on the historical dates. They document repository content at each milestone; exact GitHub Pages deployment times were not verified. All times are America/New_York (EST).
+
+Quarter draft: f324441, November 12, 2026, 12:04:24 p.m.; latest commit before the 12:05 p.m. post.
+Half draft: b9798ce, November 19, 2026, 11:56:20 a.m.; latest commit before the 1:24 p.m. post. Later reply dates are not used as draft cutoffs.
+Three-quarter draft: 891151f, December 3, 2026, 1:32:51 p.m.; latest saved commit at capture time.
+
+Screenshots use a 1440 by 1000 desktop viewport and show selected sections in their default state. Content below the viewport and closed interactive elements are not fully represented. Sections absent from a historical draft are omitted.
+
+website-progress.pdf combines all captures; individual draft PDFs are provided separately. progress-comparison.png compares the three homepage views. manifest.json records commit IDs, timestamps, and screenshot paths. Original website source and repository history were not changed.

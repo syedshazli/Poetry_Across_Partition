@@ -39,6 +39,7 @@
     const content = document.querySelector('#poet-background-content');
     content.replaceChildren();
     poetDialog.classList.toggle('has-journey-map', Boolean(poet.journey));
+    if (poet.journey) window.createPoetJourneyMap(poet.journey, content);
     const context = poet.background.partitionContext;
     if (context) {
       const box = el('section', null, 'poet-partition-context');
@@ -53,7 +54,6 @@
       });
       box.append(links);content.append(box);
     }
-    if (poet.journey) window.createPoetJourneyMap(poet.journey, content);
     if (poet.background.sectionTitle) content.append(el('h3', poet.background.sectionTitle));
     poet.background.paragraphs.forEach(paragraph => content.append(el('p', paragraph)));
     content.append(el('h3', 'Sources'));
@@ -242,6 +242,25 @@
         featured.append(el('p', excerpt.title, 'featured-witness-label'), quote, attribution,
           el('p', excerpt.context, 'featured-witness-context'));
         list.append(featured);
+      }
+      if (photo.video) {
+        const video = photo.video;
+        const account = el('section', null, 'partition-video-account');
+        const title = el('h3', video.title);
+        title.id = `photo-${photo.id}-video-title`;
+        account.setAttribute('aria-labelledby', title.id);
+        const player = el('iframe');
+        player.src = `https://www.youtube-nocookie.com/embed/${video.youtubeId}`;
+        player.title = `${video.title} — Surinder Singh, Partition Museum`;
+        player.loading = 'lazy';
+        player.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+        player.allowFullscreen = true;
+        player.referrerPolicy = 'strict-origin-when-cross-origin';
+        const credit = el('p', null, 'source-note');
+        credit.append(sourceLink(video.credit, video.sourceUrl), document.createTextNode(' · '),
+          sourceLink('Watch on YouTube', `https://www.youtube.com/watch?v=${video.youtubeId}`));
+        account.append(title, el('p', video.text), player, credit);
+        list.append(account);
       }
     });
   }
@@ -860,12 +879,6 @@
       }
       if (poet.journey) { background.textContent = poet.journey.buttonLabel; background.setAttribute('aria-label', `Explore ${poet.name}’s journey and background`); }
       card.append(heading, dates, el('p', poet.description));
-      if (poet.background.partitionContext) {
-        const context = poet.background.partitionContext;
-        const summary = el('div', null, 'poet-partition-summary');
-        summary.append(el('h4', context.label), el('p', context.text));
-        card.append(summary);
-      }
       card.append(background, link);
       document.querySelector('#poet-list').append(card);
     });
