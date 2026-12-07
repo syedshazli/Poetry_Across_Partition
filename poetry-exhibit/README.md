@@ -141,3 +141,12 @@ The Maps section includes “How was a map turned into a border?” after the th
 The home view now explains what Partition was, why negotiations ended in division, and why people fled their homes, with museum sources linked beside the explanation. Each poet card displays its existing `background.partitionContext` summary before the biography button. The same sourced summary opens the biography dialog, distinguishing displacement from earlier moves for work or study and poets who did not experience Partition.
 
 The homepage explanation is paired with a contemporary watercolor flag illustration at `dist/images/partition/flags-illustration.png`, generated with the built-in image generation tool. It stays to the right of the text, with a smaller illustration on narrow screens. Prompt brief: two equal-size Pakistani and Indian flags on separate wooden poles, accurate national symbols, watercolor and graphite on paper, muted green and saffron, quiet reflective mood, no maps, people, or lettering.
+
+
+## Poetry-first navigation
+
+Home now leads to Poems, followed by Meet the Poets, Timeline, Maps, Photographs, Reading together, and Works cited. Home links directly to all six readers. Poet introductions link to each poet’s poems, and Maps links to Pritam and Auden. Existing fragment URLs remain valid.
+
+Within each reader, the selected poem and translator credit precede the biography button, poem background, and publication details. Poem wording, line breaks, annotations, and edition records are preserved.
+
+Works cited displays the central reference records alongside existing citations stored with annotations, dictionary definitions, poem analyses, biographies, and image metadata. Additional entries are deduplicated by URL. Bibliographic wording comes from the existing source records. The writeup maintains its own works cited for the sources it uses.

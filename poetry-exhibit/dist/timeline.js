@@ -321,6 +321,7 @@
       label.append(heading);
       if (poet) label.append(el('span', poet.name, 'poem-summary-author'));
       summary.append(label, state);
+      const supportingDetails = [];
       const body = el('div', null, 'poem-reader-body');
       article.append(summary, body);
       article.addEventListener('toggle', () => {state.textContent = article.open ? (c.poem ? 'Hide poem' : 'Hide details') : closedLabel;});
@@ -344,7 +345,7 @@
         identity.append(el('strong', poet.name), el('span', 'Life & background ↗'));
         callingCard.append(identity);
         callingCard.addEventListener('click', () => openPoetBackground(poet, callingCard));
-        body.append(callingCard);
+        supportingDetails.push(callingCard);
       }
       if (c.readerPlaceholder && !c.poem) {
         body.append(el('p', poem.message, 'poem-text-status'), publicationDetails(c));
@@ -390,7 +391,7 @@
           });
           background.append(sources);
         }
-        body.append(background);
+        supportingDetails.push(background);
       }
       const text = el('div', null, 'poem-text');
       text.id = poem.id;
@@ -400,7 +401,7 @@
       const readingHelp = el('p', 'Scroll sideways if needed to read each line as printed.', 'poem-scroll-help');
       readingHelp.id = `${poem.id}-scroll-help`;
       text.setAttribute('aria-describedby', readingHelp.id);
-      body.append(publicationDetails(c), readingHelp);
+      body.append(readingHelp);
       const notes = new Map();
       function annotation(note) {
         if (notes.has(note.id)) return notes.get(note.id);
@@ -526,6 +527,7 @@
         link.href = poem.textSource.url;
         body.append(link);
       }
+      body.append(...supportingDetails, publicationDetails(c));
       const wholePoem = el('section', null, 'whole-poem-analysis');
       wholePoem.setAttribute('aria-labelledby', `${poem.id}-analysis-title`);
       const analysisTitle = el('h4', poem.wholePoemAnalysis?.title || 'Whole-poem claim & analysis');
@@ -817,6 +819,11 @@
     if (!response.ok) throw new Error('Timeline data could not be loaded.');
     data = await response.json();
     renderPoems();
+    data.cards.filter(c => c.poem).sort((a, b) => data.poets.findIndex(p => p.id === a.poetId) - data.poets.findIndex(p => p.id === b.poetId)).forEach(c => {
+      const link = el('a', c.poem.title, 'text-link');
+      link.href = `#${c.poem.id}-title`;
+      document.querySelector('#home-poem-links').append(link);
+    });
     renderReadingTogether();
     renderPhotographs();
     renderPartitionMaps();
@@ -879,11 +886,37 @@
       }
       if (poet.journey) { background.textContent = poet.journey.buttonLabel; background.setAttribute('aria-label', `Explore ${poet.name}’s journey and background`); }
       card.append(heading, dates, el('p', poet.description));
+      data.cards.filter(c => c.poetId === poet.id && c.poem).forEach(c => {
+        const read = el('a', `Read “${c.poem.title}”`, 'read-poet-poem text-link');
+        read.href = `#${c.poem.id}-title`;
+        card.append(read);
+      });
       card.append(background, link);
       document.querySelector('#poet-list').append(card);
     });
     render();
-    document.querySelector('#reference-list').append(...Object.keys(data.references).map(reference));
+    const referenceList = document.querySelector('#reference-list');
+    referenceList.append(...Object.keys(data.references).map(reference));
+    const citedUrls = new Set(Object.values(data.references).map(source => source.url).filter(Boolean));
+    function addCitation(title, url) {
+      if (!title || !url || citedUrls.has(url)) return;
+      citedUrls.add(url);
+      const item = el('li');
+      const link = el('a', title);
+      link.href = url;
+      item.append(link);
+      referenceList.append(item);
+    }
+    // Include citations stored locally with annotations, biographies, and images.
+    function collectCitations(value) {
+      if (!value || typeof value !== 'object') return;
+      if (value.title && value.url) addCitation(value.title, value.url);
+      if (value.dictionaryUrl) addCitation(`${value.dictionaryName || 'Dictionary'} · ${value.word || value.term}`, value.dictionaryUrl);
+      if (value.sourceUrl) addCitation(value.sourceLabel || value.credit || value.caption || value.title, value.sourceUrl);
+      Object.values(value).forEach(collectCitations);
+    }
+    collectCitations(data);
+    document.querySelectorAll('.partition-primer .source-note a').forEach(link => addCitation(link.textContent, link.href));
     document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {setView(b.dataset.view); viewport.focus({preventScroll: true});}));
     document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {setView('full'); scrollToCard(b.dataset.jump);}));
     document.querySelectorAll('a[href="#timeline"]').forEach(a => a.addEventListener('click', () => setView('full')));

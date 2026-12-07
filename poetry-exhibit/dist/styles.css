@@ -292,3 +292,7 @@ html{scroll-padding-top:110px}
 .partition-video-account iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;margin:24px 0;background:var(--ink)}
 .partition-video-account a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px){.partition-video-account{padding:18px}}
+
+/* Direct routes into the poetry. */
+#home-poem-links{margin:24px 0;gap:12px 24px}
+.read-poet-poem{display:flex;align-items:center;min-height:44px;font-size:13px}

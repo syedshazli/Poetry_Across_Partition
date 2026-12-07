@@ -11,6 +11,27 @@
       assert(document.querySelectorAll('main > section:not([hidden])').length === 1, `One visible destination: ${link.hash}`);
       assert(!document.querySelector(link.hash).hidden && link.getAttribute('aria-current') === 'page', `Destination and active navigation agree: ${link.hash}`);
     }
+    const listedUrls = new Set([...document.querySelectorAll('#reference-list a')].map(link => link.href));
+    for (const link of document.querySelectorAll('.poem-annotation a[href^="http"], .whole-poem-analysis .reading-sources a[href^="http"], .poem-background a[href^="http"]')) {
+      if (link.href.startsWith('https://creativecommons.org/')) continue;
+      assert(listedUrls.has(link.href), `Annotation and analysis citation appears in Works cited: ${link.href}`);
+    }
+    assert(mainNav.querySelectorAll('a')[1].hash === '#poems', 'Poems follows Home in navigation');
+    assert(document.querySelector('#home').nextElementSibling.id === 'poems', 'Poems follows Home in document order');
+    assert(document.querySelectorAll('#home-poem-links a').length === 6, 'Home links to all six poems');
+    for (const link of document.querySelectorAll('#home-poem-links a, .read-poet-poem, #partition-maps .intro a')) {
+      link.click();
+      assert(!document.querySelector('#poems').hidden, `Direct route opens Poems: ${link.hash}`);
+      const target = document.querySelector(link.hash);
+      assert(target && (!target.closest('.poem-reader') || target.closest('.poem-reader').open), `Direct route opens its reader: ${link.hash}`);
+    }
+    for (const reader of document.querySelectorAll('.poem-reader')) {
+      const text = reader.querySelector('.poem-text');
+      for (const detail of reader.querySelectorAll('.poem-poet-card, .poem-background, .poem-publication')) {
+        assert(Boolean(text.compareDocumentPosition(detail) & Node.DOCUMENT_POSITION_FOLLOWING), 'Poem text precedes supporting details');
+      }
+      reader.open = false;
+    }
     mainNav.querySelector('a[href="#partition-maps"]').click();
     mainNav.querySelector('a[href="#poems"]').click();
     window.history.back();
@@ -145,7 +166,7 @@
       }
     }
     document.querySelector('#card-faiz').click();
-    assert(document.querySelector('#partition-maps').nextElementSibling.getAttribute('aria-labelledby') === 'photographs-heading' && document.querySelector('.partition-photographs').nextElementSibling.id === 'poems', 'Maps and photographs sit between the timeline and poems');
+    assert(document.querySelector('#partition-maps').nextElementSibling.getAttribute('aria-labelledby') === 'photographs-heading' && document.querySelector('.partition-photographs').nextElementSibling.id === 'exhibit-reading', 'Maps and photographs follow the timeline before Reading together');
     assert(document.querySelector('#freedoms-dawn-title').textContent === "Freedom's Dawn (August 1947)", 'Poem has its full title');
     assert(!document.querySelector('#card-detail .poem-text'), 'Timeline detail links to the separate reader');
     const readers = [...document.querySelectorAll('.poem-reader')];
@@ -201,7 +222,7 @@
     gulzarReader.querySelector('summary').click();
     assert(gulzarReader.querySelectorAll('.poem-line').length === 8 && [...gulzarReader.querySelectorAll('.poem-stanza')].map(s => s.querySelectorAll('.poem-line').length).join(',') === '6,2', 'Karachi preserves the photographed eight lines and two stanzas');
     assert(document.getElementById('karachi-line-08').textContent === 'So much is common among the common people.', 'Karachi ends with the photographed final line');
-    assert(gulzarReader.querySelector('.poem-byline').textContent.includes('Rakhshanda Jalil') && !gulzarReader.querySelector('.poem-highlight'), 'Karachi credits the translator without adding annotations');
+    assert(gulzarReader.querySelector('.poem-byline').textContent.includes('Rakhshanda Jalil') && gulzarReader.querySelectorAll('.poem-annotation').length === data.cards.find(c => c.id === 'gulzar').poem.annotations.length, 'Karachi credits the translator and preserves its existing annotations');
     assert(document.getElementById('card-gulzar').textContent.includes('Karachi'), 'Gulzar timeline card names the selected poem');
     gulzarReader.querySelector('summary').click();
     const audenReader = document.querySelector('#auden-partition-title').closest('.poem-reader');
@@ -210,7 +231,7 @@
     assert(audenReader.open && audenReader.querySelectorAll('.poem-line').length === 25, 'Auden reader opens with all 25 supplied lines');
     assert([...audenReader.querySelectorAll('.poem-stanza')].map(s => s.querySelectorAll('.poem-line').length).join(',') === '12,10,3', 'Auden preserves supplied stanza breaks');
     assert(audenReader.querySelector('.poem-byline').textContent === 'W. H. Auden', 'Original English poem has no translator credit');
-    assert(!audenReader.querySelector('.poem-highlight') && !audenReader.querySelector('.whole-poem-analysis'), 'Auden has no added annotations or analysis');
+    assert(audenReader.querySelectorAll('.poem-annotation').length === data.cards.find(c => c.id === 'auden').poem.annotations.length && audenReader.querySelector('.whole-poem-analysis'), 'Auden preserves its existing annotations and analysis');
     audenReader.querySelector('summary').click();
     const poemReader = document.querySelector('#freedoms-dawn-title').closest('.poem-reader');
     assert(!poemReader.open, 'Poem starts collapsed');
