@@ -583,6 +583,22 @@
           "mainLineIds": [
             "iqbal-hindi-poem-line-03"
           ]
+        },
+        "readingContext": {
+          "text": "Iqbal wrote this poem in 1904, long before India and Pakistan became separate countries. He describes Hindustan as a home that people share even though they follow different religions. This makes it an interesting place to begin because, when we get to his later poem, we can see how his ideas about what connects people to one another have changed.",
+          "referenceIds": [
+            "P12"
+          ],
+          "links": [
+            {
+              "label": "Compare Iqbal’s later poem",
+              "href": "#iqbal-milli-poem-title"
+            },
+            {
+              "label": "Explore the history before Partition",
+              "href": "#timeline"
+            }
+          ]
         }
       }
     },
@@ -979,6 +995,23 @@
           },
           "mainLineIds": [
             "iqbal-milli-poem-line-02"
+          ]
+        },
+        "readingContext": {
+          "text": "By around 1910, after spending several years studying in Europe, Iqbal’s ideas about community had changed. In this poem, he describes Muslims as connected through their religion even when they live in different countries. While his earlier poem focuses on people sharing a homeland, this one shows how a shared faith can connect people across borders, decades before Partition took place.",
+          "referenceIds": [
+            "P1",
+            "P10"
+          ],
+          "links": [
+            {
+              "label": "Compare Iqbal’s earlier poem",
+              "href": "#iqbal-hindi-poem-title"
+            },
+            {
+              "label": "Read about Iqbal’s life and ideas",
+              "poetId": "iqbal"
+            }
           ]
         }
       }
@@ -1631,6 +1664,23 @@
           "mainLineIds": [
             "freedoms-dawn-line-01"
           ]
+        },
+        "readingContext": {
+          "text": "Faiz wrote this poem in August 1947, when India and Pakistan gained independence. However, this was also a time when people were losing their homes and relatives as they tried to reach safety. Some travelled on crowded trains that were attacked along the way. This gives context to the disappointment in the poem, because independence had arrived while people were still suffering.",
+          "referenceIds": [
+            "P2",
+            "H22"
+          ],
+          "links": [
+            {
+              "label": "Read accounts of attacks on refugee trains",
+              "href": "#refugee-trains"
+            },
+            {
+              "label": "Explore independence in August 1947",
+              "href": "#card-independence"
+            }
+          ]
         }
       },
       "publicationDetails": [
@@ -1853,7 +1903,8 @@
           },
           "text": "Waris Shah was an eighteenth-century Punjabi Sufi poet best known for Heer, his telling of the tragic love story of Heer and Ranjha. In this poem, Amrita Pritam asks him to speak from his grave and witness Punjab’s suffering during Partition.",
           "sourceUrl": "https://www.islam.museum/en/person/waris-shah/",
-          "sourceLabel": "Background source · Islam Museum"
+          "sourceLabel": "Background source · Islam Museum",
+          "beforePoem": true
         },
         "translator": "Amrita Pritam",
         "language": "en",
@@ -2626,6 +2677,23 @@
             "to-waris-shah-self-line-38",
             "to-waris-shah-self-line-39"
           ]
+        },
+        "readingContext": {
+          "text": "Pritam left her home in Lahore during Partition and later settled in Delhi. Her poem describes the suffering in Punjab by calling on Waris Shah, who wrote the Punjabi love story Heer. Knowing that she also experienced this displacement gives more context to her appeal, as she asks an earlier poet to speak about what has happened to the place she called home.",
+          "referenceIds": [
+            "P4",
+            "P19"
+          ],
+          "links": [
+            {
+              "label": "Explore Pritam’s journey from Lahore",
+              "poetId": "pritam"
+            },
+            {
+              "label": "Read accounts of displacement",
+              "href": "#photographs"
+            }
+          ]
         }
       },
       "photographIds": [
@@ -2922,6 +2990,27 @@
               "note": "Sections “Law and order,” “Bloodbath,” and “Indian Army divided.” Includes Captain Edward Walsh’s 1992 recollection of a massacre of Muslim train passengers in Punjab. The connection to Auden’s ending is the exhibit’s interpretation."
             }
           ]
+        },
+        "readingContext": {
+          "text": "Radcliffe had about five weeks to draw the borders of Punjab and Bengal in 1947. These decisions affected where people’s homes would be and which country they would belong to. Auden wrote about this process years later, showing how a task that could be finished by an official still carried implications for the millions of people who had to live with the result.",
+          "referenceIds": [
+            "H20",
+            "P15"
+          ],
+          "links": [
+            {
+              "label": "See how the border was drawn",
+              "href": "#map-methodology"
+            },
+            {
+              "label": "Compare the maps and borders",
+              "href": "#partition-maps"
+            },
+            {
+              "label": "Read about attacks on refugee trains",
+              "href": "#refugee-trains"
+            }
+          ]
         }
       },
       "publicationDetails": [
@@ -3164,6 +3253,23 @@
           "mainLineIds": [
             "karachi-line-07",
             "karachi-line-08"
+          ]
+        },
+        "readingContext": {
+          "text": "Although “Karachi” does not describe Partition in 1947 directly, it shows how people in India and Pakistan can still share similar experiences after becoming separate countries. Gulzar’s own family lived through Partition, and he continued to write about its effects. The violence he recognizes in both countries gives us a way to see how drawing a border did not resolve the problems people faced.",
+          "referenceIds": [
+            "P6",
+            "P7"
+          ],
+          "links": [
+            {
+              "label": "Explore Gulzar’s Partition experiences",
+              "poetId": "gulzar"
+            },
+            {
+              "label": "Read an account of reaching Karachi",
+              "href": "#photo-karachi"
+            }
           ]
         }
       },
@@ -3920,7 +4026,18 @@
         "text": "Trains filled with refugees crossing the border were stopped and every man, woman and child on board slaughtered.",
         "attribution": "Moni Mohsin, a Pakistani novelist and journalist · The Guardian · 2 August 2017",
         "url": "https://www.theguardian.com/world/2017/aug/02/wounds-have-never-healed-living-through-terror-partition-india-pakistan-1947",
-        "context": "The Ambala photograph above shows a crowded refugee train. It does not document the attack described in this excerpt."
+        "context": "The Ambala photograph above shows a crowded refugee train. It does not document the attack described in this excerpt.",
+        "id": "refugee-trains",
+        "readingLinks": [
+          {
+            "label": "Read Faiz’s “Freedom’s Dawn”",
+            "href": "#freedoms-dawn-title"
+          },
+          {
+            "label": "Read Auden’s “Partition”",
+            "href": "#auden-partition-title"
+          }
+        ]
       },
       "story": {
         "title": "Twelve days by rail, then three days at sea",

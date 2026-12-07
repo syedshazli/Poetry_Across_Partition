@@ -19,6 +19,17 @@
       if (link.hash === `#${section.id}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+    // Old poet links now resolve inside the optional directory in Poems.
+    // Open every surrounding disclosure before measuring or focusing a target.
+    for (let parent = target.parentElement; parent; parent = parent.parentElement) {
+      if (parent.matches('details')) parent.open = true;
+    }
+    if (target.matches('details')) target.open = true;
+    document.querySelectorAll('.history-navigation a').forEach(link => {
+      const destination = document.getElementById(link.hash.slice(1));
+      if (destination === target || destination?.contains(target)) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
     const reader = target.closest('.poem-reader');
     if (reader) reader.open = true;
     const annotation = target.closest('.poem-annotation');

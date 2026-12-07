@@ -25,23 +25,67 @@
       const target = document.querySelector(link.hash);
       assert(target && (!target.closest('.poem-reader') || target.closest('.poem-reader').open), `Direct route opens its reader: ${link.hash}`);
     }
+    const readerData = await (await fetch('timeline-data.json')).json();
     for (const reader of document.querySelectorAll('.poem-reader')) {
       const text = reader.querySelector('.poem-text');
+      const poemData = readerData.cards.find(card => card.poem?.id === text.id).poem;
       for (const detail of reader.querySelectorAll('.poem-poet-card, .poem-background, .poem-publication')) {
+        if (detail.matches('.poem-background') && poemData.background?.beforePoem) {
+          assert(Boolean(detail.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING), 'Requested background appears before the poem');
+          continue;
+        }
         assert(Boolean(text.compareDocumentPosition(detail) & Node.DOCUMENT_POSITION_FOLLOWING), 'Poem text precedes supporting details');
       }
       reader.open = false;
     }
-    mainNav.querySelector('a[href="#partition-maps"]').click();
+    document.querySelector('.history-navigation a[href="#partition-maps"]').click();
     mainNav.querySelector('a[href="#poems"]').click();
     window.history.back();
     for (let i = 0; i < 40 && location.hash !== '#partition-maps'; i++) await wait();
-    assert(!document.querySelector('#partition-maps').hidden, 'Browser Back restores the map view');
+    assert(!document.querySelector('#history').hidden && document.activeElement.id === 'partition-maps', 'Browser Back restores the map subsection');
     window.history.forward();
     for (let i = 0; i < 40 && location.hash !== '#poems'; i++) await wait();
     assert(!document.querySelector('#poems').hidden, 'Browser Forward restores the poem view');
-    mainNav.querySelector('a[href="#timeline"]').click();
+    document.querySelector('.history-navigation a[href="#timeline"]').click();
     const data = await (await fetch('timeline-data.json')).json();
+    assert([...mainNav.querySelectorAll('a')].map(link => link.hash).join(',') === '#home,#poems,#history,#exhibit-reading,#sources', 'Main sequence has five destinations');
+    assert(document.querySelector('.home-routes a[href="#poems"]') && document.querySelector('.home-routes a[href="#history"]'), 'Home offers reading and history routes');
+    for (const card of data.cards.filter(card => card.poem)) {
+      const poem = card.poem;
+      const reader = document.getElementById(`${poem.id}-title`).closest('.poem-reader');
+      const context = reader.querySelector('.poem-reading-context');
+      const openReader = () => document.querySelector(`#home-poem-links a[href="#${poem.id}-title"]`).click();
+      openReader();
+      assert(context && context.querySelector('p').textContent === poem.readingContext.text && poem.readingContext.text.split(/\s+/).length <= 80, `Brief context is present: ${poem.id}`);
+      assert(Boolean(context.compareDocumentPosition(reader.querySelector('.poem-text')) & Node.DOCUMENT_POSITION_FOLLOWING), `Brief context precedes verse: ${poem.id}`);
+      for (const route of context.querySelectorAll('.poem-context-links a, .poem-context-links button')) {
+        openReader();
+        route.click();
+        if (route.tagName === 'BUTTON') {
+          assert(document.querySelector('#poet-background').open, `Context opens biography or journey: ${poem.id}`);
+          document.querySelector('#close-poet-background').click();
+          await wait();
+          assert(document.activeElement === route, 'Closing context dialog returns to the poem link');
+        } else {
+          const destination = document.querySelector(route.hash);
+          assert(destination && !destination.closest('main > section').hidden, `Context route opens its destination: ${route.hash}`);
+          if (route.hash.startsWith('#card-')) assert(!document.querySelector('#card-detail').hidden, 'Context timeline link also opens its details');
+        }
+      }
+      openReader();
+      for (const source of context.querySelectorAll('.source-note a')) {
+        source.click();
+        assert(!document.querySelector('#sources').hidden && document.activeElement.id === source.hash.slice(1), `Context citation opens Works cited: ${source.hash}`);
+        openReader();
+      }
+      reader.open = false;
+    }
+    for (const link of document.querySelectorAll('#refugee-trains .context-return-links a')) {
+      link.click();
+      assert(!document.querySelector('#poems').hidden && document.querySelector(link.hash).closest('.poem-reader').open, 'Refugee-train account links back to its poems');
+      document.querySelector(link.hash).closest('.poem-reader').open = false;
+    }
+    document.querySelector('.history-navigation a[href="#timeline"]').click();
     assert(data.cards.length > 0, 'Timeline card data present');
     assert(new Set(data.cards.map(c => c.id)).size === data.cards.length, 'Stable IDs are unique');
     for (const c of data.cards) {
@@ -50,7 +94,7 @@
     }
     assert(document.querySelectorAll('.timeline-card').length === data.cards.length, 'Full timeline renders all current cards');
     assert(document.querySelectorAll('.poet-intro').length === 5, 'Five poet introductions');
-    assert(document.querySelector('#poets').nextElementSibling.id === 'timeline', 'Poets immediately precede timeline');
+    assert(document.querySelector('#poets').closest('#poems') && document.querySelector('#poets').closest('details'), 'Poet introductions live in an optional disclosure inside Poems');
     assert([...document.querySelectorAll('.poet-intro')].map(c => c.id).join(',') === 'poet-iqbal,poet-faiz,poet-pritam,poet-gulzar,poet-auden', 'Auden follows Gulzar at the right end of the poet introductions');
     for (const poet of data.poets) {
       document.querySelector('[data-view="august"]').click();
@@ -166,7 +210,7 @@
       }
     }
     document.querySelector('#card-faiz').click();
-    assert(document.querySelector('#partition-maps').nextElementSibling.getAttribute('aria-labelledby') === 'photographs-heading' && document.querySelector('.partition-photographs').nextElementSibling.id === 'exhibit-reading', 'Maps and photographs follow the timeline before Reading together');
+    assert(['timeline', 'partition-maps', 'photographs'].every(id => document.getElementById(id).parentElement.id === 'history'), 'Timeline, maps and photographs are subsections of History and journeys');
     assert(document.querySelector('#freedoms-dawn-title').textContent === "Freedom's Dawn (August 1947)", 'Poem has its full title');
     assert(!document.querySelector('#card-detail .poem-text'), 'Timeline detail links to the separate reader');
     const readers = [...document.querySelectorAll('.poem-reader')];
@@ -361,7 +405,7 @@
       assert(section.textContent.includes('August 17'), 'Border view distinguishes final borders from June plan');
       assert(section.textContent.includes('Others stayed'), 'Comparison distinguishes demographic patterns from individual journeys');
     }
-    document.querySelector('nav[aria-label="Main navigation"] a[href="#partition-maps"]').click();
+    document.querySelector('.history-navigation a[href="#partition-maps"]').click();
     const standaloneMaps = document.querySelector('#partition-maps');
     assert(document.querySelector('#timeline').nextElementSibling === standaloneMaps, 'Standalone maps appear directly after timeline');
     assert(standaloneMaps.querySelectorAll('figure').length === 3, 'All three standalone maps are visible without selecting a timeline card');
@@ -398,7 +442,7 @@
     const photographs = [...document.querySelectorAll('.partition-photo-card')];
     assert(photographs.length === 5, 'Five sourced historical photographs render');
     for (const card of photographs) {
-      document.querySelector('nav[aria-label="Main navigation"] a[href="#photographs"]').click();
+      document.querySelector('.history-navigation a[href="#photographs"]').click();
       const image = card.querySelector('img');image.scrollIntoView();
       for (let i=0; i<100 && !(image.complete && image.naturalWidth); i++) await wait();
       assert(image.naturalWidth > 0 && image.alt && card.querySelector('.partition-photo-credit a'), `Archival photograph loads with alt text and source: ${card.id}`);
@@ -409,7 +453,7 @@
     }
     assert(document.querySelector('#photo-delhi').textContent.includes('September 27, 1947') && document.querySelector('#photo-karachi').textContent.includes('August 14, 1947'), 'City photographs identify locations and dates');
     assert(document.querySelector('#photo-train').textContent.includes('1954') && document.querySelector('#photo-convoy').textContent.includes('1954'), 'Photograph captions distinguish archival record dates');
-    document.querySelector('nav[aria-label="Main navigation"] a[href="#timeline"]').click();
+    document.querySelector('.history-navigation a[href="#timeline"]').click();
     document.querySelector('#card-gulzar').click();
     assert(document.querySelector('#card-detail a[href="#photo-karachi"]'), 'Karachi poem links to the city photograph');
     document.querySelector('#card-displacement').click();
@@ -420,7 +464,7 @@
     const history = r('independence'), poetry = r('faiz');
     if (mobile) assert(history.right < poetry.left, 'Mobile tracks are on opposite sides');
     else assert(history.bottom < poetry.top, 'Desktop tracks are above and below axis');
-    document.querySelector('nav[aria-label="Main navigation"] a[href="#timeline"]').click();
+    document.querySelector('.history-navigation a[href="#timeline"]').click();
     const viewport = document.querySelector('#timeline-viewport');
     viewport.focus();
     viewport.dispatchEvent(new KeyboardEvent('keydown', {key:'Home', bubbles:true}));

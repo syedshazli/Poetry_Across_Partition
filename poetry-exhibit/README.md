@@ -124,7 +124,7 @@ Collapsed poem readers show the poet’s name. Each open reader includes a portr
 Regional backgrounds open directly on the Partition overview map in a native dialog. `mapBackgrounds` holds the sourced notes, and the overview’s `historyMarkers` refer to `backgroundId`. Map notes cover only post-Partition territorial changes in Kalat (1948), Hyderabad (1948), Goa (1961), and Sikkim (1975). The original Punjab timeline entry remains. Closing a background returns focus to its marker or labeled button.
 ## Exhibit navigation
 
-The main menu now opens one section at a time, including dedicated Maps and Photographs destinations. On narrow screens, “Explore the exhibit” opens a native disclosure menu. Fragment URLs preserve links to individual poems, poets, timeline cards, photographs, and sources. Browser Back and Forward restore the selected section. Without JavaScript, all sections remain readable on the original page.
+The main menu opens one of five destinations at a time. Timeline, Maps, and Photographs are subsections within History & journeys. Meet the Poets is an optional disclosure within Poems. On narrow screens, “Explore the exhibit” opens a native disclosure menu. Fragment URLs preserve links to individual poems, poets, timeline cards, photographs, and sources. Browser Back and Forward restore the selected section. Without JavaScript, all sections remain readable on the original page.
 
 `dist/navigation.js` reveals destinations before the timeline's own focus handlers run. The timeline dispatches `exhibit-ready` after rendering its fetched data so initial deep links can resolve. The Poems introduction explains the thematic reading order separately from the timeline's historical dates. Poem text and translations are unchanged.
 
@@ -145,8 +145,8 @@ The homepage explanation is paired with a contemporary watercolor flag illustrat
 
 ## Poetry-first navigation
 
-Home now leads to Poems, followed by Meet the Poets, Timeline, Maps, Photographs, Reading together, and Works cited. Home links directly to all six readers. Poet introductions link to each poet’s poems, and Maps links to Pritam and Auden. Existing fragment URLs remain valid.
+The main sequence is Home, Poems, History & journeys, Reading together, and Works cited. Home offers “Start reading” and “Explore the history,” alongside direct links to all six poems. Meet the Poets is an optional directory within Poems, while timeline, maps, photographs, and accounts share the History & journeys section. Existing fragment URLs still reveal their nested destinations, including poet links that open the directory.
 
-Within each reader, the selected poem and translator credit precede the biography button, poem background, and publication details. Poem wording, line breaks, annotations, and edition records are preserved.
+Each reader begins with translator credit and a brief “Before reading” paragraph stored in `poem.readingContext`. Its sourced introduction links to relevant history or a poet’s biography/journey dialog. Faiz links to attacks on refugee trains, Pritam to her journey, and Auden to maps and boundary-making. The verse follows this short introduction, before the longer biography button, poem background, and publication details. Poem wording, line breaks, annotations, and edition records are preserved.
 
 Works cited displays the central reference records alongside existing citations stored with annotations, dictionary definitions, poem analyses, biographies, and image metadata. Additional entries are deduplicated by URL. Bibliographic wording comes from the existing source records. The writeup maintains its own works cited for the sources it uses.

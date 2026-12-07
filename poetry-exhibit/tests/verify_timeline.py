@@ -50,13 +50,13 @@ try:
                 cdp.evaluate('document.documentElement.style.scrollBehavior="auto"; document.querySelector("#timeline").scrollIntoView();')
                 screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                 Path(f'/tmp/partition-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
-                cdp.evaluate('document.querySelector(`nav[aria-label="Main navigation"] a[href="#poets"]`).click();')
+                cdp.evaluate('document.querySelector(`a[href="#poets"]`).click();')
                 screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                 Path(f'/tmp/poets-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
                 cdp.evaluate('document.querySelector(`nav[aria-label="Main navigation"] a[href="#poems"]`).click(); document.querySelector("#freedoms-dawn-title").closest("details").open=true; document.querySelector("#freedoms-dawn-title").scrollIntoView();')
                 screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                 Path(f'/tmp/freedoms-dawn-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
-                cdp.evaluate('document.querySelector(`nav[aria-label="Main navigation"] a[href="#poets"]`).click(); document.querySelector("#poet-faiz .poet-background-button").click();')
+                cdp.evaluate('document.querySelector(`a[href="#poets"]`).click(); document.querySelector("#poet-faiz .poet-background-button").click();')
                 cdp.command('Input.dispatchKeyEvent', {'type':'keyDown','key':'Escape','code':'Escape','windowsVirtualKeyCode':27})
                 cdp.command('Input.dispatchKeyEvent', {'type':'keyUp','key':'Escape','code':'Escape','windowsVirtualKeyCode':27})
                 time.sleep(.05)
@@ -92,6 +92,24 @@ try:
                         screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                         Path(f'/tmp/{poet_id}-map-{era}-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
                     cdp.evaluate('document.querySelector("#close-poet-background").click();')
+                # Reload nested links to verify asynchronous render and old URLs.
+                for fragment, section in (('refugee-trains', 'history'), ('map-methodology', 'history'), ('poet-pritam', 'poems'), ('freedoms-dawn-title', 'poems')):
+                    cdp.command('Page.navigate', {'url':sys.argv[1]+'/index.html#'+fragment})
+                    for _ in range(100):
+                        if cdp.evaluate(f'Boolean(document.getElementById("{fragment}") && document.activeElement.id === "{fragment}")'): break
+                        time.sleep(.05)
+                    if not cdp.evaluate(f'document.activeElement.id === "{fragment}" && !document.getElementById("{section}").hidden && document.getElementById("{fragment}").getClientRects().length > 0'):
+                        raise RuntimeError('Fresh deep link did not reveal its destination: '+fragment)
+                    if fragment == 'poet-pritam' and not cdp.evaluate('document.getElementById("poet-directory").open'):
+                        raise RuntimeError('Legacy poet link did not open the optional directory')
+                    if fragment == 'refugee-trains':
+                        screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
+                        Path(f'/tmp/refugee-trains-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
+                for fragment in ('home', 'history'):
+                    cdp.evaluate(f'document.querySelector(`nav[aria-label="Main navigation"] a[href="#{fragment}"]`).click();')
+                    screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
+                    Path(f'/tmp/partition-{fragment}-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
+                print(f'{width}px: fresh context, poet, and poem deep links passed', flush=True)
             cdp.command('Browser.close')
             cdp.sock.close()
             process.wait(timeout=10)

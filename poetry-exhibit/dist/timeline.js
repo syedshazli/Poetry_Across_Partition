@@ -235,12 +235,23 @@
       if (photo.featuredExcerpt) {
         const excerpt = photo.featuredExcerpt;
         const featured = el('figure', null, 'featured-witness featured-witness-inline');
+        if (excerpt.id) featured.id = excerpt.id;
         const quote = el('blockquote', excerpt.text, 'partition-witness-quote');
         quote.cite = excerpt.url;
         const attribution = el('figcaption');
         attribution.append(sourceLink(excerpt.attribution, excerpt.url));
         featured.append(el('p', excerpt.title, 'featured-witness-label'), quote, attribution,
           el('p', excerpt.context, 'featured-witness-context'));
+        if (excerpt.readingLinks?.length) {
+          const routes = el('nav', null, 'context-return-links');
+          routes.setAttribute('aria-label', 'Read poems connected to this account');
+          excerpt.readingLinks.forEach(route => {
+            const link = el('a', route.label);
+            link.href = route.href;
+            routes.append(link);
+          });
+          featured.append(routes);
+        }
         list.append(featured);
       }
       if (photo.video) {
@@ -355,6 +366,47 @@
         body.append(back);list.append(article);return;
       }
       body.append(el('p', poem.translator ? `${poem.author} · Translated by ${poem.translator}` : poem.author, 'poem-byline'));
+      if (poem.readingContext) {
+        const context = el('section', null, 'poem-reading-context');
+        const title = el('h4', 'Before reading');
+        title.id = `${poem.id}-context-title`;
+        context.setAttribute('aria-labelledby', title.id);
+        context.append(title, el('p', poem.readingContext.text));
+        const routes = el('nav', null, 'poem-context-links');
+        routes.setAttribute('aria-label', `Explore the context for ${poem.title}`);
+        poem.readingContext.links.forEach(route => {
+          const link = el(route.poetId ? 'button' : 'a', route.label);
+          if (route.poetId) {
+            link.type = 'button';
+            link.setAttribute('aria-haspopup', 'dialog');
+            link.setAttribute('aria-controls', 'poet-background');
+            link.addEventListener('click', () => openPoetBackground(data.poets.find(p => p.id === route.poetId), link));
+          } else {
+            link.href = route.href;
+            if (route.href.startsWith('#card-')) {
+              link.addEventListener('click', event => {
+                event.preventDefault();
+                const id = route.href.slice('#card-'.length);
+                setView('full');
+                scrollToCard(id);
+                openCard(id);
+              });
+            }
+          }
+          routes.append(link);
+        });
+        const sources = el('p', null, 'source-note');
+        sources.append(document.createTextNode('Sources '));
+        poem.readingContext.referenceIds.forEach((id, index) => {
+          if (index) sources.append(document.createTextNode(' · '));
+          const source = el('a', id);
+          source.href = `#ref-${id}`;
+          source.setAttribute('aria-label', data.references[id].title);
+          sources.append(source);
+        });
+        context.append(routes, sources);
+        body.append(context);
+      }
       if (poem.background) {
         const background = el('section', null, 'poem-background');
         if (poem.background.image) {
@@ -391,7 +443,8 @@
           });
           background.append(sources);
         }
-        supportingDetails.push(background);
+        if (poem.background.beforePoem) body.append(background);
+        else supportingDetails.push(background);
       }
       const text = el('div', null, 'poem-text');
       text.id = poem.id;
@@ -896,7 +949,11 @@
     });
     render();
     const referenceList = document.querySelector('#reference-list');
-    referenceList.append(...Object.keys(data.references).map(reference));
+    Object.keys(data.references).forEach(id => {
+      const item = reference(id);
+      item.id = `ref-${id}`;
+      referenceList.append(item);
+    });
     const citedUrls = new Set(Object.values(data.references).map(source => source.url).filter(Boolean));
     function addCitation(title, url) {
       if (!title || !url || citedUrls.has(url)) return;
