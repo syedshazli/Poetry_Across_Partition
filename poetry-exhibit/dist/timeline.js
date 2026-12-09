@@ -332,14 +332,13 @@
       label.append(heading);
       if (poet) label.append(el('span', poet.name, 'poem-summary-author'));
       summary.append(label, state);
-      const supportingDetails = [];
       const body = el('div', null, 'poem-reader-body');
       article.append(summary, body);
       article.addEventListener('toggle', () => {state.textContent = article.open ? (c.poem ? 'Hide poem' : 'Hide details') : closedLabel;});
       if (poet) {
         const callingCard = el('button', null, 'poem-poet-card');
         callingCard.type = 'button';
-        callingCard.setAttribute('aria-label', `Read ${poet.name}’s background`);
+        callingCard.setAttribute('aria-label', `Read about ${poet.name}’s early life and background`);
         callingCard.setAttribute('aria-haspopup', 'dialog');
         callingCard.setAttribute('aria-controls', 'poet-background');
         if (poet.image) {
@@ -353,10 +352,10 @@
           callingCard.append(portrait);
         }
         const identity = el('span');
-        identity.append(el('strong', poet.name), el('span', 'Life & background ↗'));
+        identity.append(el('strong', poet.name), el('span', 'Read about early life & background ↗'));
         callingCard.append(identity);
         callingCard.addEventListener('click', () => openPoetBackground(poet, callingCard));
-        supportingDetails.push(callingCard);
+        body.append(callingCard);
       }
       if (c.readerPlaceholder && !c.poem) {
         body.append(el('p', poem.message, 'poem-text-status'), publicationDetails(c));
@@ -443,8 +442,7 @@
           });
           background.append(sources);
         }
-        if (poem.background.beforePoem) body.append(background);
-        else supportingDetails.push(background);
+        body.append(background);
       }
       const text = el('div', null, 'poem-text');
       text.id = poem.id;
@@ -580,7 +578,7 @@
         link.href = poem.textSource.url;
         body.append(link);
       }
-      body.append(...supportingDetails, publicationDetails(c));
+      body.append(publicationDetails(c));
       const wholePoem = el('section', null, 'whole-poem-analysis');
       wholePoem.setAttribute('aria-labelledby', `${poem.id}-analysis-title`);
       const analysisTitle = el('h4', poem.wholePoemAnalysis?.title || 'Whole-poem claim & analysis');

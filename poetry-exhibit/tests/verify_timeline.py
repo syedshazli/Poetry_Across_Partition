@@ -93,15 +93,13 @@ try:
                         Path(f'/tmp/{poet_id}-map-{era}-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
                     cdp.evaluate('document.querySelector("#close-poet-background").click();')
                 # Reload nested links to verify asynchronous render and old URLs.
-                for fragment, section in (('refugee-trains', 'history'), ('map-methodology', 'history'), ('poet-pritam', 'poems'), ('freedoms-dawn-title', 'poems')):
+                for fragment, section in (('refugee-trains', 'history'), ('map-methodology', 'history'), ('poet-pritam', 'poets'), ('freedoms-dawn-title', 'poems')):
                     cdp.command('Page.navigate', {'url':sys.argv[1]+'/index.html#'+fragment})
                     for _ in range(100):
                         if cdp.evaluate(f'Boolean(document.getElementById("{fragment}") && document.activeElement.id === "{fragment}")'): break
                         time.sleep(.05)
                     if not cdp.evaluate(f'document.activeElement.id === "{fragment}" && !document.getElementById("{section}").hidden && document.getElementById("{fragment}").getClientRects().length > 0'):
                         raise RuntimeError('Fresh deep link did not reveal its destination: '+fragment)
-                    if fragment == 'poet-pritam' and not cdp.evaluate('document.getElementById("poet-directory").open'):
-                        raise RuntimeError('Legacy poet link did not open the optional directory')
                     if fragment == 'refugee-trains':
                         screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                         Path(f'/tmp/refugee-trains-{width}.png').write_bytes(base64.b64decode(screenshot['data']))

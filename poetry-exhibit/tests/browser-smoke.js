@@ -16,8 +16,8 @@
       if (link.href.startsWith('https://creativecommons.org/')) continue;
       assert(listedUrls.has(link.href), `Annotation and analysis citation appears in Works cited: ${link.href}`);
     }
-    assert(mainNav.querySelectorAll('a')[1].hash === '#poems', 'Poems follows Home in navigation');
-    assert(document.querySelector('#home').nextElementSibling.id === 'poems', 'Poems follows Home in document order');
+    assert(mainNav.querySelectorAll('a')[1].hash === '#poets', 'Meet the poets follows Home in navigation');
+    assert(document.querySelector('#home').nextElementSibling.id === 'poets' && document.querySelector('#poets').nextElementSibling.id === 'poems', 'Meet the poets precedes Poems in document order');
     assert(document.querySelectorAll('#home-poem-links a').length === 6, 'Home links to all six poems');
     for (const link of document.querySelectorAll('#home-poem-links a, .read-poet-poem, #partition-maps .intro a')) {
       link.click();
@@ -30,8 +30,8 @@
       const text = reader.querySelector('.poem-text');
       const poemData = readerData.cards.find(card => card.poem?.id === text.id).poem;
       for (const detail of reader.querySelectorAll('.poem-poet-card, .poem-background, .poem-publication')) {
-        if (detail.matches('.poem-background') && poemData.background?.beforePoem) {
-          assert(Boolean(detail.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING), 'Requested background appears before the poem');
+        if (detail.matches('.poem-poet-card, .poem-background')) {
+          assert(Boolean(detail.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING), 'Poet card and reading background appear before the poem');
           continue;
         }
         assert(Boolean(text.compareDocumentPosition(detail) & Node.DOCUMENT_POSITION_FOLLOWING), 'Poem text precedes supporting details');
@@ -48,7 +48,7 @@
     assert(!document.querySelector('#poems').hidden, 'Browser Forward restores the poem view');
     document.querySelector('.history-navigation a[href="#timeline"]').click();
     const data = await (await fetch('timeline-data.json')).json();
-    assert([...mainNav.querySelectorAll('a')].map(link => link.hash).join(',') === '#home,#poems,#history,#exhibit-reading,#sources', 'Main sequence has five destinations');
+    assert([...mainNav.querySelectorAll('a')].map(link => link.hash).join(',') === '#home,#poets,#poems,#history,#exhibit-reading,#sources', 'Main sequence has six destinations');
     assert(document.querySelector('.home-routes a[href="#poems"]') && document.querySelector('.home-routes a[href="#history"]'), 'Home offers reading and history routes');
     for (const card of data.cards.filter(card => card.poem)) {
       const poem = card.poem;
@@ -94,7 +94,7 @@
     }
     assert(document.querySelectorAll('.timeline-card').length === data.cards.length, 'Full timeline renders all current cards');
     assert(document.querySelectorAll('.poet-intro').length === 5, 'Five poet introductions');
-    assert(document.querySelector('#poets').closest('#poems') && document.querySelector('#poets').closest('details'), 'Poet introductions live in an optional disclosure inside Poems');
+    assert(document.querySelector('#poets').parentElement.matches('main'), 'Poet introductions have their own destination');
     assert([...document.querySelectorAll('.poet-intro')].map(c => c.id).join(',') === 'poet-iqbal,poet-faiz,poet-pritam,poet-gulzar,poet-auden', 'Auden follows Gulzar at the right end of the poet introductions');
     for (const poet of data.poets) {
       document.querySelector('[data-view="august"]').click();

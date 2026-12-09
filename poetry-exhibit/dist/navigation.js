@@ -19,7 +19,6 @@
       if (link.hash === `#${section.id}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
-    // Old poet links now resolve inside the optional directory in Poems.
     // Open every surrounding disclosure before measuring or focusing a target.
     for (let parent = target.parentElement; parent; parent = parent.parentElement) {
       if (parent.matches('details')) parent.open = true;
