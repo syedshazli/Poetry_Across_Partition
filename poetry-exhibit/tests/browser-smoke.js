@@ -16,8 +16,8 @@
       if (link.href.startsWith('https://creativecommons.org/')) continue;
       assert(listedUrls.has(link.href), `Annotation and analysis citation appears in Works cited: ${link.href}`);
     }
-    assert(mainNav.querySelectorAll('a')[1].hash === '#poets', 'Meet the poets follows Home in navigation');
-    assert(document.querySelector('#home').nextElementSibling.id === 'poets' && document.querySelector('#poets').nextElementSibling.id === 'poems', 'Meet the poets precedes Poems in document order');
+    assert(mainNav.querySelectorAll('a')[1].hash === '#poems', 'Poems follows Home in navigation');
+    assert(document.querySelector('#home').nextElementSibling.id === 'poems', 'Poems follows Home in document order');
     assert(document.querySelectorAll('#home-poem-links a').length === 6, 'Home links to all six poems');
     for (const link of document.querySelectorAll('#home-poem-links a, .read-poet-poem, #partition-maps .intro a')) {
       link.click();
@@ -48,7 +48,7 @@
     assert(!document.querySelector('#poems').hidden, 'Browser Forward restores the poem view');
     document.querySelector('.history-navigation a[href="#timeline"]').click();
     const data = await (await fetch('timeline-data.json')).json();
-    assert([...mainNav.querySelectorAll('a')].map(link => link.hash).join(',') === '#home,#poets,#poems,#history,#exhibit-reading,#sources', 'Main sequence has six destinations');
+    assert([...mainNav.querySelectorAll('a')].map(link => link.hash).join(',') === '#home,#poems,#history,#exhibit-reading,#sources', 'Main sequence has five destinations');
     assert(document.querySelector('.home-routes a[href="#poems"]') && document.querySelector('.home-routes a[href="#history"]'), 'Home offers reading and history routes');
     for (const card of data.cards.filter(card => card.poem)) {
       const poem = card.poem;
@@ -93,12 +93,10 @@
       assert(c.relatedCardIds.every(id => data.cards.find(other => other.id === id)?.relatedCardIds.includes(c.id)), `Related links reciprocal: ${c.id}`);
     }
     assert(document.querySelectorAll('.timeline-card').length === data.cards.length, 'Full timeline renders all current cards');
-    assert(document.querySelectorAll('.poet-intro').length === 5, 'Five poet introductions');
-    assert(document.querySelector('#poets').parentElement.matches('main'), 'Poet introductions have their own destination');
-    assert([...document.querySelectorAll('.poet-intro')].map(c => c.id).join(',') === 'poet-iqbal,poet-faiz,poet-pritam,poet-gulzar,poet-auden', 'Auden follows Gulzar at the right end of the poet introductions');
+    assert(!document.querySelector('#poets') && document.querySelectorAll('.poem-poet-card').length === 6, 'Poet introductions are merged into all six readers');
     for (const poet of data.poets) {
       document.querySelector('[data-view="august"]').click();
-      document.querySelector(`#poet-${poet.id} .find-poet`).click();
+      document.querySelector(`a[href="#card-${poet.firstCardId}"]`).click();
       assert(document.querySelector('#view-title').textContent === 'Full timeline', `Poet jump restores full view: ${poet.id}`);
       assert(document.activeElement.id === `card-${poet.firstCardId}`, `Poet jump focuses first poem: ${poet.id}`);
       const button = document.activeElement;
@@ -114,7 +112,8 @@
 
     }
     for (const poet of data.poets) {
-      const trigger = document.querySelector(`#poet-${poet.id} .poet-background-button`);
+      const trigger = document.querySelector(`#poet-${poet.id}`);
+      document.querySelector(`a[href="#poet-${poet.id}"]`).click();
       trigger.click();
       const popup = document.querySelector('#poet-background');
       assert(popup.open && popup.matches(':modal'), `Poet background opens modally: ${poet.id}`);
@@ -126,7 +125,7 @@
       assert(!popup.open && document.activeElement === trigger, `Closing background restores focus: ${poet.id}`);
     }
     for (const id of ['faiz', 'gulzar']) {
-      document.querySelector(`#poet-${id} .poet-background-button`).click();
+      document.querySelector(`#poet-${id}`).click();
       for (let i = 0; i < 100 && !document.querySelector('.journey-frame svg'); i++) await wait();
       const host = document.querySelector('.journey-map');
       assert(Boolean(host.querySelector('svg')), `${id} geographic map loads`);
@@ -145,11 +144,11 @@
       document.querySelector('#close-poet-background').click();await wait();
     }
     for (const id of ['iqbal', 'auden']) {
-      document.querySelector(`#poet-${id} .poet-background-button`).click();
+      document.querySelector(`#poet-${id}`).click();
       assert(!document.querySelector('.journey-map') && document.querySelector('.poet-partition-context a'), `${id} has sourced upbringing instead of an invented migration`);
       document.querySelector('#close-poet-background').click();await wait();
     }
-    document.querySelector('#poet-pritam .poet-background-button').click();
+    document.querySelector('#poet-pritam').click();
     for (let i = 0; i < 60 && !document.querySelector('.journey-frame svg'); i++) await wait();
     const map = document.querySelector('.journey-map');
     assert(Boolean(map.querySelector('svg')), 'Pritam journey map loads from local data');
@@ -195,7 +194,7 @@
     assert(document.querySelector('#poet-background').scrollWidth <= document.querySelector('#poet-background').clientWidth, 'Map does not overflow the popup');
     assert(map.textContent.includes('straight-line') && map.textContent.includes('not her exact'), 'Approximate mileage and route limits are visible');
     document.querySelector('#close-poet-background').click();await wait();
-    document.querySelector('#poet-iqbal .find-poet').click();
+    document.querySelector('a[href="#card-iqbal-hindi"]').click();
     document.querySelector('#card-iqbal-hindi').click();
     document.querySelector('[data-related="iqbal"]').click();
     assert(document.activeElement.id === 'card-iqbal', 'First Iqbal poem links to second');
@@ -231,7 +230,7 @@
     assert(document.querySelector('#poet-background').open && document.querySelector('#poet-background-title').textContent === 'Muhammad Iqbal', 'Reader calling card opens the correct biography');
     document.querySelector('#close-poet-background').click();await wait();
     assert(document.activeElement === callingCard, 'Closing biography returns focus to the reader calling card');
-    iqbalReader.open = false;
+    readers.forEach(reader => { reader.open = false; });
     for (const id of ['iqbal-hindi-poem', 'iqbal-milli-poem']) {
       const reader = document.getElementById(`${id}-title`).closest('.poem-reader');
       assert(!reader.open && reader.querySelector('.poem-text'), `${id} has a collapsed poem reader`);

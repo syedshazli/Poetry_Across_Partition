@@ -10,6 +10,7 @@
   function reveal(hash, focus = false) {
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
+    if (hash === '#poets') target = document.getElementById('poems');
     if (!target && hash.startsWith('#card-')) target = document.getElementById('timeline');
     if (!hash || hash === '#main') target = document.getElementById('home');
     const section = target?.closest('main > section');

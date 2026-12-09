@@ -50,20 +50,20 @@ try:
                 cdp.evaluate('document.documentElement.style.scrollBehavior="auto"; document.querySelector("#timeline").scrollIntoView();')
                 screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                 Path(f'/tmp/partition-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
-                cdp.evaluate('document.querySelector(`a[href="#poets"]`).click();')
+                cdp.evaluate('document.querySelector(`a[href="#poet-faiz"]`).click();')
                 screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                 Path(f'/tmp/poets-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
                 cdp.evaluate('document.querySelector(`nav[aria-label="Main navigation"] a[href="#poems"]`).click(); document.querySelector("#freedoms-dawn-title").closest("details").open=true; document.querySelector("#freedoms-dawn-title").scrollIntoView();')
                 screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                 Path(f'/tmp/freedoms-dawn-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
-                cdp.evaluate('document.querySelector(`a[href="#poets"]`).click(); document.querySelector("#poet-faiz .poet-background-button").click();')
+                cdp.evaluate('document.querySelector(`a[href="#poet-faiz"]`).click(); document.querySelector("#poet-faiz").click();')
                 cdp.command('Input.dispatchKeyEvent', {'type':'keyDown','key':'Escape','code':'Escape','windowsVirtualKeyCode':27})
                 cdp.command('Input.dispatchKeyEvent', {'type':'keyUp','key':'Escape','code':'Escape','windowsVirtualKeyCode':27})
                 time.sleep(.05)
-                if not cdp.evaluate('!document.querySelector("#poet-background").open && document.activeElement.matches("#poet-faiz .poet-background-button")'):
+                if not cdp.evaluate('!document.querySelector("#poet-background").open && document.activeElement.matches("#poet-faiz")'):
                     raise RuntimeError('Escape did not dismiss the biography and restore focus')
                 print(f'{width}px: native Escape dismissal and focus return passed', flush=True)
-                cdp.evaluate('document.querySelector("#poet-pritam .poet-background-button").click();')
+                cdp.evaluate('document.querySelector("#poet-pritam").closest(".poem-reader").open=true; document.querySelector("#poet-pritam").click();')
                 for _ in range(50):
                     if cdp.evaluate('Boolean(document.querySelector(".journey-after"))'): break
                     time.sleep(.05)
@@ -83,7 +83,7 @@ try:
                 screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                 Path(f'/tmp/partition-summary-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
                 for poet_id in ('faiz', 'gulzar'):
-                    cdp.evaluate(f'document.querySelector("#poet-{poet_id} .poet-background-button").click();')
+                    cdp.evaluate(f'document.querySelector("#poet-{poet_id}").closest(".poem-reader").open=true; document.querySelector("#poet-{poet_id}").click();')
                     for _ in range(100):
                         if cdp.evaluate('Boolean(document.querySelector(".journey-frame svg"))'): break
                         time.sleep(.05)
@@ -93,7 +93,7 @@ try:
                         Path(f'/tmp/{poet_id}-map-{era}-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
                     cdp.evaluate('document.querySelector("#close-poet-background").click();')
                 # Reload nested links to verify asynchronous render and old URLs.
-                for fragment, section in (('refugee-trains', 'history'), ('map-methodology', 'history'), ('poet-pritam', 'poets'), ('freedoms-dawn-title', 'poems')):
+                for fragment, section in (('refugee-trains', 'history'), ('map-methodology', 'history'), ('poet-pritam', 'poems'), ('freedoms-dawn-title', 'poems')):
                     cdp.command('Page.navigate', {'url':sys.argv[1]+'/index.html#'+fragment})
                     for _ in range(100):
                         if cdp.evaluate(f'Boolean(document.getElementById("{fragment}") && document.activeElement.id === "{fragment}")'): break

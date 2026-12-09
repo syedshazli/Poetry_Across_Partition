@@ -38,6 +38,7 @@
     document.querySelector('#poet-background-title').textContent = poet.name;
     const content = document.querySelector('#poet-background-content');
     content.replaceChildren();
+    content.append(el('p', poet.description, 'poet-popup-introduction'));
     poetDialog.classList.toggle('has-journey-map', Boolean(poet.journey));
     if (poet.journey) window.createPoetJourneyMap(poet.journey, content);
     const context = poet.background.partitionContext;
@@ -338,13 +339,15 @@
       if (poet) {
         const callingCard = el('button', null, 'poem-poet-card');
         callingCard.type = 'button';
+        callingCard.dataset.poetId = poet.id;
+        if (!document.getElementById(`poet-${poet.id}`)) callingCard.id = `poet-${poet.id}`;
         callingCard.setAttribute('aria-label', `Read about ${poet.name}’s early life and background`);
         callingCard.setAttribute('aria-haspopup', 'dialog');
         callingCard.setAttribute('aria-controls', 'poet-background');
         if (poet.image) {
           const portrait = el('img');
           portrait.src = poet.image.src;
-          portrait.alt = '';
+          portrait.alt = poet.image.alt;
           portrait.width = 56;
           portrait.height = 64;
           portrait.loading = 'lazy';
@@ -878,73 +881,6 @@
     renderReadingTogether();
     renderPhotographs();
     renderPartitionMaps();
-    const poets = [...data.poets];
-    poets.forEach(poet => {
-      const card = el('article', null, 'poet-intro');
-      card.id = `poet-${poet.id}`;
-      card.tabIndex = -1;
-      card.setAttribute('aria-labelledby', `poet-name-${poet.id}`);
-      const heading = el('h3', poet.name);
-      heading.id = `poet-name-${poet.id}`;
-      const link = el('a', 'Find on timeline ↓', 'find-poet');
-      link.href = `#card-${poet.firstCardId}`;
-      link.addEventListener('click', event => {
-        event.preventDefault();
-        setView('full');
-        scrollToCard(poet.firstCardId);
-        history.replaceState(null, '', link.hash);
-        status.textContent = `Timeline entry: ${poet.name}.`;
-      });
-      if (poet.image) {
-        const image = poet.image;
-        const figure = el('figure', null, 'poet-portrait');
-        const portrait = el('img');
-        portrait.src = image.src;
-        portrait.alt = image.alt;
-        portrait.width = image.width;
-        portrait.height = image.height;
-        portrait.loading = 'lazy';
-        portrait.decoding = 'async';
-        portrait.style.objectPosition = image.position;
-        const caption = el('figcaption');
-        const credit = el('a', image.credit);
-        credit.href = image.sourceUrl;
-        const license = el('a', image.license);
-        license.href = image.licenseUrl;
-        caption.append(credit, document.createTextNode(' · '), license);
-        figure.append(portrait, caption);
-        card.append(figure);
-      }
-      const background = el('button', 'Background ↗', 'poet-background-button');
-      background.type = 'button';
-      background.setAttribute('aria-label', `Read about ${poet.name}`);
-      background.setAttribute('aria-haspopup', 'dialog');
-      background.setAttribute('aria-controls', 'poet-background');
-      background.addEventListener('click', () => openPoetBackground(poet, background));
-      const dates = el('p', null, 'poet-life-dates');
-      if (poet.lifeDates) {
-        const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
-        const addDate = (label, value) => {
-          const time = el('time', format.format(new Date(`${value}T00:00:00Z`)));
-          time.dateTime = value;
-          dates.append(document.createTextNode(`${label} `), time);
-        };
-        addDate('Born', poet.lifeDates.born);
-        if (poet.lifeDates.died) {
-          dates.append(el('br'));
-          addDate('Died', poet.lifeDates.died);
-        }
-      }
-      if (poet.journey) { background.textContent = poet.journey.buttonLabel; background.setAttribute('aria-label', `Explore ${poet.name}’s journey and background`); }
-      card.append(heading, dates, el('p', poet.description));
-      data.cards.filter(c => c.poetId === poet.id && c.poem).forEach(c => {
-        const read = el('a', `Read “${c.poem.title}”`, 'read-poet-poem text-link');
-        read.href = `#${c.poem.id}-title`;
-        card.append(read);
-      });
-      card.append(background, link);
-      document.querySelector('#poet-list').append(card);
-    });
     render();
     const referenceList = document.querySelector('#reference-list');
     Object.keys(data.references).forEach(id => {

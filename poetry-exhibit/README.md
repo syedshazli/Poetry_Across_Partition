@@ -47,9 +47,9 @@ In the GitHub repository, open **Settings → Pages** and select **GitHub Action
 
 Expected address after a successful deployment: https://syedshazli.github.io/Poetry_Across_Partition/
 
-## Meet the Poets
+## Poet introductions
 
-The five short introductions live in `timeline-data.json` under `poets`, with `firstCardId` pointing to each poet’s first timeline entry. Their order follows those entries. Poetry cards use `poetId` for a separate, keyboard-accessible name link back to the introduction. Iqbal’s introduction starts at “Taranah-i-Hindi”; its related-card link opens “Taranah-i-Milli” and vice versa.
+The five short introductions live in `timeline-data.json` under `poets`, with `firstCardId` pointing to each poet’s first timeline entry. Each poem begins with a compact portrait button that opens the poet’s introduction, biography, sources, and available journey map. Timeline name links lead to that button in the first poem. Iqbal’s introduction starts at “Taranah-i-Hindi”; its related-card link opens “Taranah-i-Milli” and vice versa.
 
 ## Portrait images
 
@@ -65,7 +65,7 @@ The whole-poem analysis is now populated under **Reading the Poem**, connecting 
 
 ## Poet backgrounds
 
-Each poet card has a Background button that opens a native modal dialog. Edit `poets[].background.paragraphs` and `poets[].background.sources` in `timeline-data.json` to update the biography and citations. The popup closes with its Close button, Escape, or a click outside it, and restores focus to the opening button.
+Each poem has a portrait and early-life/background button that opens a native modal dialog. Edit `poets[].background.paragraphs` and `poets[].background.sources` in `timeline-data.json` to update the biography and citations. The popup closes with its Close button, Escape, or a click outside it, and restores focus to the opening button.
 
 The final reading now puts Foster’s quest approach in conversation with Gopi Chand Narang’s “How not to Read Faiz Ahmad Faiz,” translated by Baidar Bakht (2009). `poem.wholePoemAnalysis.sources` holds the secondary citations. The discussion includes printed page references and distinguishes Narang’s own example from the exhibit’s application to “Freedom’s Dawn.”
 
@@ -124,7 +124,7 @@ Collapsed poem readers show the poet’s name. Each open reader includes a portr
 Regional backgrounds open directly on the Partition overview map in a native dialog. `mapBackgrounds` holds the sourced notes, and the overview’s `historyMarkers` refer to `backgroundId`. Map notes cover only post-Partition territorial changes in Kalat (1948), Hyderabad (1948), Goa (1961), and Sikkim (1975). The original Punjab timeline entry remains. Closing a background returns focus to its marker or labeled button.
 ## Exhibit navigation
 
-The main menu opens one of six destinations at a time. Timeline, Maps, and Photographs are subsections within History & journeys. Meet the poets is a separate destination before Poems. On narrow screens, “Explore the exhibit” opens a native disclosure menu. Fragment URLs preserve links to individual poems, poets, timeline cards, photographs, and sources. Browser Back and Forward restore the selected section. Without JavaScript, all sections remain readable on the original page.
+The main menu opens one of five destinations at a time. Timeline, Maps, and Photographs are subsections within History & journeys. Poet introductions are integrated into each poem through a portrait button and biography dialog. On narrow screens, “Explore the exhibit” opens a native disclosure menu. Fragment URLs preserve links to individual poems, poets, timeline cards, photographs, and sources. Browser Back and Forward restore the selected section. Without JavaScript, all sections remain readable on the original page.
 
 `dist/navigation.js` reveals destinations before the timeline's own focus handlers run. The timeline dispatches `exhibit-ready` after rendering its fetched data so initial deep links can resolve. The Poems introduction explains the thematic reading order separately from the timeline's historical dates. Poem text and translations are unchanged.
 
@@ -138,14 +138,14 @@ The Maps section includes “How was a map turned into a border?” after the th
 
 ## Introductory Partition context
 
-The home view now explains what Partition was, why negotiations ended in division, and why people fled their homes, with museum sources linked beside the explanation. Each poet card displays its existing `background.partitionContext` summary before the biography button. The same sourced summary opens the biography dialog, distinguishing displacement from earlier moves for work or study and poets who did not experience Partition.
+The home view now explains what Partition was, why negotiations ended in division, and why people fled their homes, with museum sources linked beside the explanation. Each poem’s portrait button opens a biography dialog with the existing sourced `background.partitionContext` summary, distinguishing displacement from earlier moves for work or study and poets who did not experience Partition.
 
 The homepage explanation is paired with a contemporary watercolor flag illustration at `dist/images/partition/flags-illustration.png`, generated with the built-in image generation tool. It stays to the right of the text, with a smaller illustration on narrow screens. Prompt brief: two equal-size Pakistani and Indian flags on separate wooden poles, accurate national symbols, watercolor and graphite on paper, muted green and saffron, quiet reflective mood, no maps, people, or lettering.
 
 
 ## Poetry-first navigation
 
-The main sequence is Home, Meet the poets, Poems, History & journeys, Reading together, and Works cited. Home offers “Start reading” and “Explore the history,” alongside direct links to all six poems. Meet the poets gives brief introductions and direct links to each poet’s poems, with longer backgrounds and journeys in dialogs, while timeline, maps, photographs, and accounts share the History & journeys section. Existing fragment URLs still reveal their nested destinations, including links to individual poet introductions.
+The main sequence is Home, Poems, History & journeys, Reading together, and Works cited. Home offers “Start reading” and “Explore the history,” alongside direct links to all six poems. Each poem’s portrait button opens its poet’s introduction, background, and journey in a dialog, while timeline, maps, photographs, and accounts share the History & journeys section. Existing fragment URLs still reveal their nested destinations, including links to individual poet introductions.
 
 Each reader begins with translator credit and a brief “Before reading” paragraph stored in `poem.readingContext`. Its sourced introduction links to relevant history or a poet’s biography/journey dialog. Faiz links to attacks on refugee trains, Pritam to her journey, and Auden to maps and boundary-making. Each reader starts with the poet’s portrait and an early-life/background button. The short introduction and poem background also appear before the verse; publication details follow it. Poem wording, line breaks, annotations, and edition records are preserved.
 
