@@ -38,7 +38,37 @@
     document.querySelector('#poet-background-title').textContent = poet.name;
     const content = document.querySelector('#poet-background-content');
     content.replaceChildren();
+    if (poet.lifeDates?.born) {
+      const dates = el('p', null, 'poet-life-dates');
+      const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+      const addDate = (label, value) => {
+        const time = el('time', format.format(new Date(`${value}T00:00:00Z`)));
+        time.dateTime = value;
+        dates.append(document.createTextNode(`${label} `), time);
+      };
+      addDate('Born', poet.lifeDates.born);
+      if (poet.lifeDates.died) {
+        dates.append(document.createTextNode(' · '));
+        addDate('Died', poet.lifeDates.died);
+      }
+      content.append(dates);
+    }
     content.append(el('p', poet.description, 'poet-popup-introduction'));
+    if (poet.image?.credit) {
+      const {credit, sourceUrl, license, licenseUrl} = poet.image;
+      const line = el('p', 'Portrait: ', 'source-note poet-portrait-credit');
+      const appendCredit = (label, url) => {
+        const entry = el(url ? 'a' : 'span', label);
+        if (url) entry.href = url;
+        line.append(entry);
+      };
+      appendCredit(credit, sourceUrl);
+      if (license) {
+        line.append(document.createTextNode(' · '));
+        appendCredit(license, licenseUrl);
+      }
+      content.append(line);
+    }
     poetDialog.classList.toggle('has-journey-map', Boolean(poet.journey));
     if (poet.journey) window.createPoetJourneyMap(poet.journey, content);
     const context = poet.background.partitionContext;
