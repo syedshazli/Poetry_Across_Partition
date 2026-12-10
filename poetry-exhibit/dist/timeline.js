@@ -941,6 +941,14 @@
     document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {setView(b.dataset.view); viewport.focus({preventScroll: true});}));
     document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {setView('full'); scrollToCard(b.dataset.jump);}));
     document.querySelectorAll('a[href="#timeline"]').forEach(a => a.addEventListener('click', () => setView('full')));
+    document.querySelectorAll('[data-history-journey]').forEach(button => {
+      const poet = data.poets.find(candidate => candidate.id === button.dataset.historyJourney);
+      if (poet?.journey) button.addEventListener('click', () => openPoetBackground(poet, button));
+      else button.hidden = true;
+    });
+    document.addEventListener('exhibit-reveal-card', event => {
+      if (view === 'august' && data.cards.some(card => card.id === event.detail)) setView('full');
+    });
     document.dispatchEvent(new Event('exhibit-ready'));
     mobile.addEventListener('change', render);
     viewport.addEventListener('keydown', e => {

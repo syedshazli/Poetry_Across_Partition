@@ -42,7 +42,7 @@
     mainNav.querySelector('a[href="#poems"]').click();
     window.history.back();
     for (let i = 0; i < 40 && location.hash !== '#partition-maps'; i++) await wait();
-    assert(!document.querySelector('#history').hidden && document.activeElement.id === 'partition-maps', 'Browser Back restores the map subsection');
+    assert(!document.querySelector('#partition-maps').hidden && document.querySelector('#history').hidden && document.activeElement.id === 'partition-maps', 'Browser Back restores the maps page');
     window.history.forward();
     for (let i = 0; i < 40 && location.hash !== '#poems'; i++) await wait();
     assert(!document.querySelector('#poems').hidden, 'Browser Forward restores the poem view');
@@ -209,7 +209,18 @@
       }
     }
     document.querySelector('#card-faiz').click();
-    assert(['timeline', 'partition-maps', 'photographs'].every(id => document.getElementById(id).parentElement.id === 'history'), 'Timeline, maps and photographs are subsections of History and journeys');
+    for (const id of ['timeline', 'partition-maps', 'historical-accounts']) {
+      document.querySelector(`#history a[href="#${id}"]`).click();
+      assert(!document.getElementById(id).hidden && document.querySelectorAll('main > section:not([hidden])').length === 1, `Only the selected history page is visible: ${id}`);
+      assert(mainNav.querySelector('a[href="#history"]').getAttribute('aria-current') === 'page', 'History remains active in the primary menu');
+      assert(document.querySelector(`#${id} .history-page-navigation a[aria-current="page"]`).hash === `#${id}`, 'Secondary navigation identifies the active history page');
+    }
+    for (const anchor of ['photographs', 'refugee-trains']) {
+      location.hash = anchor;
+      for (let i = 0; i < 40 && document.activeElement.id !== anchor; i++) await wait();
+      assert(!document.querySelector('#historical-accounts').hidden && document.activeElement.id === anchor, `Legacy history link opens the right account: ${anchor}`);
+    }
+    document.querySelector('#history a[href="#timeline"]').click();
     assert(document.querySelector('#freedoms-dawn-title').textContent === "Freedom's Dawn (August 1947)", 'Poem has its full title');
     assert(!document.querySelector('#card-detail .poem-text'), 'Timeline detail links to the separate reader');
     const readers = [...document.querySelectorAll('.poem-reader')];
@@ -406,6 +417,14 @@
     }
     document.querySelector('.history-navigation a[href="#partition-maps"]').click();
     const standaloneMaps = document.querySelector('#partition-maps');
+    for (const button of standaloneMaps.querySelectorAll('[data-history-journey]')) {
+      button.click();
+      const dialog = document.querySelector('#poet-background');
+      assert(dialog.open && dialog.querySelector('.journey-map'), 'Maps page opens the original poet journey dialog');
+      document.querySelector('#close-poet-background').click();
+      await wait();
+      assert(document.activeElement === button, 'Closing a map journey restores focus to its button');
+    }
     assert(document.querySelector('#timeline').nextElementSibling === standaloneMaps, 'Standalone maps appear directly after timeline');
     assert(standaloneMaps.querySelectorAll('figure').length === 3, 'All three standalone maps are visible without selecting a timeline card');
     assert(!data.cards.some(card => ['sindh-annexation', 'awadh-annexation', 'hyderabad', 'goa', 'sikkim'].includes(card.id)), 'Added regional backgrounds are absent from the timeline');
@@ -441,7 +460,7 @@
     const photographs = [...document.querySelectorAll('.partition-photo-card')];
     assert(photographs.length === 5, 'Five sourced historical photographs render');
     for (const card of photographs) {
-      document.querySelector('.history-navigation a[href="#photographs"]').click();
+      document.querySelector('#history a[href="#historical-accounts"]').click();
       const image = card.querySelector('img');image.scrollIntoView();
       for (let i=0; i<100 && !(image.complete && image.naturalWidth); i++) await wait();
       assert(image.naturalWidth > 0 && image.alt && card.querySelector('.partition-photo-credit a'), `Archival photograph loads with alt text and source: ${card.id}`);

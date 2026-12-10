@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Poetry Across the Partition — a digital exhibit by Syed Shazli.">
   <title>Poetry Across the Partition</title>
-  <link rel="stylesheet" href="styles.css?v=poet-popups-1">
+  <link rel="stylesheet" href="styles.css?v=history-pages-1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -73,14 +73,24 @@
       <div class="section-label"><span>02</span><span>The context behind the poems</span></div>
       <h2 id="history-heading">History &amp; journeys</h2>
       <p class="intro">Explore the events leading to Partition, the drawing of the border, and accounts of people who lived through it. You can follow these sections in order or choose the context connected to a poem.</p>
-      <nav class="history-navigation" aria-label="History and journeys sections">
+      <nav class="history-navigation history-directory" aria-label="History and journeys sections">
+        <a href="#timeline"><strong>Timeline</strong><span>Follow the events of Partition and see where the poems fit.</span></a>
+        <a href="#partition-maps"><strong>Maps &amp; borders</strong><span>Compare boundaries and trace the poets’ journeys.</span></a>
+        <a href="#historical-accounts"><strong>Historical accounts</strong><span>Explore archival photographs and accounts of displacement.</span></a>
+      </nav>
+      <nav class="section-navigation" aria-label="History and journeys section navigation">
+        <a class="section-back" href="#poems"><span>Back</span><strong>Poems</strong></a>
+        <a class="section-next" href="#exhibit-reading"><span>Next</span><strong>Reading together</strong></a>
+      </nav>
+    </section>
+    <section class="timeline-section" id="timeline" data-nav-parent="history" aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading">Timeline</h2>
+      <nav class="history-navigation history-page-navigation" aria-label="History and journeys pages">
+        <a href="#history">History overview</a>
         <a href="#timeline">Timeline</a>
         <a href="#partition-maps">Maps &amp; borders</a>
-        <a href="#photographs">Photographs &amp; accounts</a>
-        <a href="#refugee-trains">Attacks on refugee trains</a>
+        <a href="#historical-accounts">Historical accounts</a>
       </nav>
-    <section class="timeline-section" id="timeline" aria-labelledby="timeline-heading">
-      <h2 id="timeline-heading">Timeline</h2>
       <p class="intro">Welcome! To navigate the timeline, follow the events above the line and the poems below it. You can select a card to read more, trace a connection to events or poets from the Partition, or explore its sources.</p>
       <nav class="jumps" aria-label="Timeline periods">
         <button type="button" data-jump="company">Company Rule and the Raj</button>
@@ -99,26 +109,42 @@
 
       <p class="history-reading-link"><a href="#freedoms-dawn-title">Read Faiz’s response to independence</a> · <a href="#history">Choose another history section</a></p>
     </section>
-    <section class="partition-maps-section" id="partition-maps" aria-labelledby="partition-maps-heading">
-      <h2 id="partition-maps-heading">Before and after the border</h2>
+    <section class="partition-maps-section" id="partition-maps" data-nav-parent="history" aria-labelledby="partition-maps-heading">
+      <h2 id="partition-maps-heading">Maps &amp; borders</h2>
+      <nav class="history-navigation history-page-navigation" aria-label="History and journeys pages">
+        <a href="#history">History overview</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#partition-maps">Maps &amp; borders</a>
+        <a href="#historical-accounts">Historical accounts</a>
+      </nav>
       <p class="intro">Read how these places appear in <a href="#to-waris-shah-title">Pritam’s “To Waris Shah”</a> and <a href="#auden-partition-title">Auden’s “Partition”</a>, or <a href="#poems">browse all six poems</a>.</p>
+      <nav class="poem-context-links history-journey-links" aria-label="Poet journey maps">
+        <button type="button" data-history-journey="faiz" aria-haspopup="dialog" aria-controls="poet-background">Faiz’s journey</button>
+        <button type="button" data-history-journey="pritam" aria-haspopup="dialog" aria-controls="poet-background">Pritam’s journey</button>
+        <button type="button" data-history-journey="gulzar" aria-haspopup="dialog" aria-controls="poet-background">Gulzar’s journey</button>
+      </nav>
       <div id="partition-maps-content"></div>
       <noscript><p><a href="images/maps/punjab-religion-1941.jpg">Punjab majorities, 1941</a> · <a href="images/maps/religions-1909.jpg">Religious pattern, 1909</a> · <a href="images/maps/partition-1947.svg">Partition borders, 1947</a></p></noscript>
 
       <nav class="context-return-links" aria-label="Return from supporting context"><a href="#history">Choose another history section</a><a href="#poems">Return to the poems</a></nav>
     </section>
-    <section id="photographs" class="partition-photographs" aria-labelledby="photographs-heading">
-        <h2 id="photographs-heading">Journeys, arrivals, and places</h2>
+    <section id="historical-accounts" class="historical-accounts-section" data-nav-parent="history" aria-labelledby="historical-accounts-heading">
+      <h2 id="historical-accounts-heading">Historical accounts</h2>
+      <nav class="history-navigation history-page-navigation" aria-label="History and journeys pages">
+        <a href="#history">History overview</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#partition-maps">Maps &amp; borders</a>
+        <a href="#historical-accounts">Historical accounts</a>
+      </nav>
+      <p class="intro"><a class="text-link" href="#refugee-trains">Go straight to the account of attacks on refugee trains</a>.</p>
+      <div id="photographs" class="partition-photographs">
+        <h3 id="photographs-heading">Journeys, arrivals, and places</h3>
         <div id="partition-featured-account"></div>
         <p class="photographs-intro">Photographs from the archive, alongside accounts of travelling by road, rail, and sea. Select a photograph to see it at full size, or open an account to follow a journey.</p>
         <div id="partition-photo-list" class="partition-photo-grid"></div>
+      </div>
 
       <nav class="context-return-links" aria-label="Return from supporting context"><a href="#history">Choose another history section</a><a href="#poems">Return to the poems</a></nav>
-    </section>
-      <nav class="section-navigation" aria-label="History and journeys section navigation">
-        <a class="section-back" href="#poems"><span>Back</span><strong>Poems</strong></a>
-        <a class="section-next" href="#exhibit-reading"><span>Next</span><strong>Reading together</strong></a>
-      </nav>
     </section>
     <section class="exhibit-section" id="exhibit-reading" aria-labelledby="exhibit-reading-heading">
       <div class="section-label"><span>03</span><span>Reading across the poems</span></div>
@@ -161,7 +187,7 @@
     <div id="poet-background-content"></div>
   </dialog>
   <script src="pritam-map.js?v=journey-visible-2" defer></script>
-  <script src="navigation.js?v=poet-popups-1" defer></script>
-  <script src="timeline.js?v=poet-popups-2" defer></script>
+  <script src="navigation.js?v=history-pages-1" defer></script>
+  <script src="timeline.js?v=history-pages-1" defer></script>
 </body>
 </html>
