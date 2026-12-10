@@ -29,12 +29,8 @@
     for (const reader of document.querySelectorAll('.poem-reader')) {
       const text = reader.querySelector('.poem-text');
       const poemData = readerData.cards.find(card => card.poem?.id === text.id).poem;
-      for (const detail of reader.querySelectorAll('.poem-poet-card, .poem-background, .poem-publication')) {
-        if (detail.matches('.poem-poet-card, .poem-background')) {
-          assert(Boolean(detail.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING), 'Poet card and reading background appear before the poem');
-          continue;
-        }
-        assert(Boolean(text.compareDocumentPosition(detail) & Node.DOCUMENT_POSITION_FOLLOWING), 'Poem text precedes supporting details');
+      for (const detail of reader.querySelectorAll('.poem-poet-card, .poem-background')) {
+        assert(Boolean(detail.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING), 'Poet card and reading background appear before the poem');
       }
       reader.open = false;
     }

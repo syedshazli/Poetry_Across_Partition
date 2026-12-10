@@ -335,6 +335,7 @@
       summary.append(label, state);
       const body = el('div', null, 'poem-reader-body');
       article.append(summary, body);
+      body.append(publicationDetails(c));
       article.addEventListener('toggle', () => {state.textContent = article.open ? (c.poem ? 'Hide poem' : 'Hide details') : closedLabel;});
       if (poet) {
         const callingCard = el('button', null, 'poem-poet-card');
@@ -361,7 +362,7 @@
         body.append(callingCard);
       }
       if (c.readerPlaceholder && !c.poem) {
-        body.append(el('p', poem.message, 'poem-text-status'), publicationDetails(c));
+        body.append(el('p', poem.message, 'poem-text-status'));
         const back = el('a', 'Find on timeline ↑', 'text-link');
         back.href = `#card-${c.id}`;
         back.addEventListener('click', event => {event.preventDefault();setView('full');scrollToCard(c.id);});
@@ -581,7 +582,6 @@
         link.href = poem.textSource.url;
         body.append(link);
       }
-      body.append(publicationDetails(c));
       const wholePoem = el('section', null, 'whole-poem-analysis');
       wholePoem.setAttribute('aria-labelledby', `${poem.id}-analysis-title`);
       const analysisTitle = el('h4', poem.wholePoemAnalysis?.title || 'Whole-poem claim & analysis');
