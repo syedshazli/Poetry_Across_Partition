@@ -38,7 +38,37 @@
     document.querySelector('#poet-background-title').textContent = poet.name;
     const content = document.querySelector('#poet-background-content');
     content.replaceChildren();
+    if (poet.lifeDates?.born) {
+      const dates = el('p', null, 'poet-life-dates');
+      const format = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
+      const addDate = (label, value) => {
+        const time = el('time', format.format(new Date(`${value}T00:00:00Z`)));
+        time.dateTime = value;
+        dates.append(document.createTextNode(`${label} `), time);
+      };
+      addDate('Born', poet.lifeDates.born);
+      if (poet.lifeDates.died) {
+        dates.append(document.createTextNode(' · '));
+        addDate('Died', poet.lifeDates.died);
+      }
+      content.append(dates);
+    }
     content.append(el('p', poet.description, 'poet-popup-introduction'));
+    if (poet.image?.credit) {
+      const {credit, sourceUrl, license, licenseUrl} = poet.image;
+      const line = el('p', 'Portrait: ', 'source-note poet-portrait-credit');
+      const appendCredit = (label, url) => {
+        const entry = el(url ? 'a' : 'span', label);
+        if (url) entry.href = url;
+        line.append(entry);
+      };
+      appendCredit(credit, sourceUrl);
+      if (license) {
+        line.append(document.createTextNode(' · '));
+        appendCredit(license, licenseUrl);
+      }
+      content.append(line);
+    }
     poetDialog.classList.toggle('has-journey-map', Boolean(poet.journey));
     if (poet.journey) window.createPoetJourneyMap(poet.journey, content);
     const context = poet.background.partitionContext;
@@ -911,6 +941,14 @@
     document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {setView(b.dataset.view); viewport.focus({preventScroll: true});}));
     document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => {setView('full'); scrollToCard(b.dataset.jump);}));
     document.querySelectorAll('a[href="#timeline"]').forEach(a => a.addEventListener('click', () => setView('full')));
+    document.querySelectorAll('[data-history-journey]').forEach(button => {
+      const poet = data.poets.find(candidate => candidate.id === button.dataset.historyJourney);
+      if (poet?.journey) button.addEventListener('click', () => openPoetBackground(poet, button));
+      else button.hidden = true;
+    });
+    document.addEventListener('exhibit-reveal-card', event => {
+      if (view === 'august' && data.cards.some(card => card.id === event.detail)) setView('full');
+    });
     document.dispatchEvent(new Event('exhibit-ready'));
     mobile.addEventListener('change', render);
     viewport.addEventListener('keydown', e => {

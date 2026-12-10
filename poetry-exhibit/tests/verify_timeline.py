@@ -63,7 +63,9 @@ try:
                 if not cdp.evaluate('!document.querySelector("#poet-background").open && document.activeElement.matches("#poet-faiz")'):
                     raise RuntimeError('Escape did not dismiss the biography and restore focus')
                 print(f'{width}px: native Escape dismissal and focus return passed', flush=True)
-                cdp.evaluate('document.querySelector("#poet-pritam").closest(".poem-reader").open=true; document.querySelector("#poet-pritam").click();')
+                cdp.evaluate("""location.hash = '#poet-pritam';""")
+                time.sleep(.1)
+                cdp.evaluate('document.querySelector("#poet-pritam").click();')
                 for _ in range(50):
                     if cdp.evaluate('Boolean(document.querySelector(".journey-after"))'): break
                     time.sleep(.05)
@@ -76,10 +78,10 @@ try:
                 screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                 Path(f'/tmp/pritam-map-before-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
                 cdp.evaluate('document.querySelector("#close-poet-background").click();')
-                cdp.evaluate('document.querySelector("#photographs-heading").scrollIntoView();')
+                cdp.evaluate("""document.querySelector('#history a[href="#historical-accounts"]').click(); document.querySelector("#photographs-heading").scrollIntoView();""")
                 screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                 Path(f'/tmp/partition-photographs-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
-                cdp.evaluate('document.querySelector("#exhibit-reading").scrollIntoView();')
+                cdp.evaluate("""document.querySelector('nav[aria-label="Main navigation"] a[href="#exhibit-reading"]').click();""")
                 screenshot=cdp.command('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
                 Path(f'/tmp/partition-summary-{width}.png').write_bytes(base64.b64decode(screenshot['data']))
                 for poet_id in ('faiz', 'gulzar'):

@@ -319,3 +319,19 @@ html{scroll-padding-top:110px}
 .context-return-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 #refugee-trains{scroll-margin-top:24px}
 @media(max-width:700px){.home-routes{gap:4px 24px}.history-section{padding-top:34px}.history-navigation a{font-size:12px;padding:8px 12px}.poem-reading-context{padding:14px 16px}.poem-reading-context>p{font-size:14px}.poem-context-links{flex-direction:column;align-items:flex-start;gap:0}.poem-context-links a,.poem-context-links button{font-size:12px}}
+
+/* Keep the history hub short while giving each history view its own page. */
+.history-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:0;border-bottom:0}
+.history-directory a{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px;min-width:0}
+.history-directory a strong{font-size:16px}
+.history-directory a span{font-size:14px;line-height:1.5}
+.history-page-navigation{margin:14px 0 22px;padding-bottom:18px}
+.history-journey-links{margin:0 0 16px}
+.historical-accounts-section{padding:48px 0 56px;border-bottom:1px solid var(--line)}
+.historical-accounts-section .partition-photographs{margin-top:24px;padding-top:24px}
+@media(max-width:700px){
+  .history-directory{grid-template-columns:1fr}
+  .history-directory a{padding:12px 14px}
+  .history-page-navigation{gap:6px;margin-top:12px}
+  .historical-accounts-section{padding-top:34px}
+}

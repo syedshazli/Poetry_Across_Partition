@@ -11,13 +11,16 @@
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
     if (hash === '#poets') target = document.getElementById('poems');
-    if (!target && hash.startsWith('#card-')) target = document.getElementById('timeline');
+    if (!target && hash.startsWith('#card-')) {
+      document.dispatchEvent(new CustomEvent('exhibit-reveal-card', {detail: hash.slice('#card-'.length)}));
+      target = document.getElementById(hash.slice(1)) || document.getElementById('timeline');
+    }
     if (!hash || hash === '#main') target = document.getElementById('home');
     const section = target?.closest('main > section');
     if (!section) return;
     sections.forEach(item => { item.hidden = item !== section; });
     document.querySelectorAll('nav[aria-label="Main navigation"] a').forEach(link => {
-      if (link.hash === `#${section.id}`) link.setAttribute('aria-current', 'page');
+      if (link.hash === `#${section.dataset.navParent || section.id}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
     // Open every surrounding disclosure before measuring or focusing a target.
@@ -25,9 +28,8 @@
       if (parent.matches('details')) parent.open = true;
     }
     if (target.matches('details')) target.open = true;
-    document.querySelectorAll('.history-navigation a').forEach(link => {
-      const destination = document.getElementById(link.hash.slice(1));
-      if (destination === target || destination?.contains(target)) link.setAttribute('aria-current', 'location');
+    document.querySelectorAll('.history-page-navigation a').forEach(link => {
+      if (link.hash === `#${section.id}`) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
     const reader = target.closest('.poem-reader');
@@ -59,6 +61,7 @@
   }, true);
   addEventListener('popstate', () => reveal(location.hash, true));
   addEventListener('hashchange', () => reveal(location.hash, true));
+  reveal(location.hash);
   // Timeline content is fetched asynchronously, including deep-link destinations.
   document.addEventListener('exhibit-ready', () => reveal(location.hash, Boolean(location.hash)));
 })();
